@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>XSCENSION | Underground Streetwear</title>
+<title>XSCENSION | EGO DEATH DROP 01</title>
 
 <style>
 
@@ -22,19 +22,25 @@
 
 }
 
+html {
+
+    scroll-behavior: smooth;
+
+}
+
 body {
 
     background: #080808;
 
-    color: #d5d0c7;
+    color: #e2ded6;
 
     font-family: Georgia, serif;
-
-    min-height: 100vh;
 
     overflow-x: hidden;
 
 }
+
+/* DISTRESSED BACKGROUND */
 
 body::before {
 
@@ -46,37 +52,43 @@ body::before {
 
     pointer-events: none;
 
-    opacity: .18;
+    z-index: 10;
 
-    background: repeating-linear-gradient(
+    opacity: .17;
 
-        115deg,
+    background:
 
-        transparent 0px,
+        repeating-linear-gradient(
 
-        transparent 8px,
+            115deg,
 
-        #777 9px,
+            transparent 0px,
 
-        transparent 10px
+            transparent 7px,
 
-    );
+            #aaa 8px,
 
-    z-index: 5;
+            transparent 9px
+
+        );
 
 }
+
+/* NAVIGATION */
 
 header {
 
     position: relative;
 
-    z-index: 10;
+    z-index: 12;
+
+    padding: 22px;
 
     text-align: center;
 
-    padding: 25px 15px;
+    border-bottom: 1px solid #393939;
 
-    border-bottom: 1px solid #333;
+    background: rgba(0,0,0,.9);
 
 }
 
@@ -86,15 +98,15 @@ nav {
 
     justify-content: center;
 
-    gap: 35px;
-
     flex-wrap: wrap;
+
+    gap: 35px;
 
 }
 
 nav a {
 
-    color: #d5d0c7;
+    color: #ddd6cb;
 
     text-decoration: none;
 
@@ -102,17 +114,25 @@ nav a {
 
     letter-spacing: 4px;
 
+    text-transform: uppercase;
+
+    transition: .3s;
+
 }
 
 nav a:hover {
 
-    color: #c92828;
+    color: #d21e2b;
 
 }
 
+/* HERO */
+
 .hero {
 
-    min-height: 85vh;
+    min-height: 90vh;
+
+    position: relative;
 
     display: flex;
 
@@ -120,51 +140,83 @@ nav a:hover {
 
     align-items: center;
 
-    position: relative;
+    text-align: center;
 
     overflow: hidden;
 
-    padding: 40px 15px;
+    padding: 45px 15px;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 20% 35%,
+
+            rgba(150,10,20,.24),
+
+            transparent 35%
+
+        ),
+
+        radial-gradient(
+
+            ellipse at 85% 70%,
+
+            rgba(150,150,150,.12),
+
+            transparent 35%
+
+        ),
+
+        #080808;
 
 }
 
 /* PAINT SPLASHES */
 
-.paint {
+.splashes {
 
     position: absolute;
 
     inset: 0;
 
+    pointer-events: none;
+
+    opacity: .8;
+
     background:
 
-    radial-gradient(ellipse at 22% 35%,
+        radial-gradient(circle at 15% 20%,
 
-    rgba(180,15,25,.8), transparent 18%),
+        #b51b28 0 3px, transparent 5px),
 
-    radial-gradient(ellipse at 78% 30%,
+        radial-gradient(circle at 22% 32%,
 
-    rgba(210,210,210,.6), transparent 15%),
+        #c9c4bc 0 5px, transparent 7px),
 
-    radial-gradient(ellipse at 70% 75%,
+        radial-gradient(circle at 82% 25%,
 
-    rgba(160,20,35,.65), transparent 20%),
+        #a91625 0 4px, transparent 7px),
 
-    radial-gradient(ellipse at 30% 80%,
+        radial-gradient(circle at 90% 65%,
 
-    rgba(90,110,120,.55), transparent 16%),
+        #bbb 0 3px, transparent 5px),
 
-    radial-gradient(ellipse at 50% 15%,
+        radial-gradient(circle at 12% 80%,
 
-    rgba(180,180,180,.35), transparent 12%);
+        #b51b28 0 5px, transparent 7px),
 
-    filter: blur(5px);
+        radial-gradient(circle at 76% 85%,
 
-    pointer-events: none;
+        #a91625 0 4px, transparent 6px),
+
+        radial-gradient(circle at 40% 12%,
+
+        #ddd 0 3px, transparent 5px);
 
 }
 
-.paint::before {
+.splashes::after {
 
     content: "";
 
@@ -174,137 +226,333 @@ nav a:hover {
 
     background:
 
-    radial-gradient(circle at 18% 25%, #a71927 0 3px, transparent 4px),
+        linear-gradient(120deg,
 
-    radial-gradient(circle at 24% 48%, #d8d2c9 0 5px, transparent 6px),
+        transparent 20%,
 
-    radial-gradient(circle at 80% 22%, #a71927 0 4px, transparent 5px),
+        rgba(180,15,25,.17) 22%,
 
-    radial-gradient(circle at 85% 38%, #aaa 0 3px, transparent 4px),
+        transparent 25%),
 
-    radial-gradient(circle at 74% 83%, #b31d2a 0 5px, transparent 6px),
+        linear-gradient(65deg,
 
-    radial-gradient(circle at 15% 75%, #aaa 0 4px, transparent 5px),
+        transparent 65%,
 
-    radial-gradient(circle at 40% 15%, #a71927 0 2px, transparent 3px),
+        rgba(190,190,190,.12) 68%,
 
-    radial-gradient(circle at 92% 65%, #b31d2a 0 3px, transparent 4px);
+        transparent 71%);
 
 }
 
-.logo-container {
+/* LOGO */
+
+.logo-area {
 
     position: relative;
 
     z-index: 3;
 
-    text-align: center;
-
     width: 100%;
 
 }
 
-.main-logo {
+.logo {
 
-    width: min(85%, 650px);
+    width: min(90%, 650px);
 
     height: auto;
 
-    object-fit: contain;
+    display: block;
 
-    filter: drop-shadow(0 0 18px rgba(180,20,30,.35));
+    margin: auto;
+
+    filter: drop-shadow(0 0 20px rgba(180,20,30,.3));
 
 }
 
 .tagline {
 
-    margin-top: 30px;
+    margin-top: 22px;
 
     font-size: 13px;
 
     letter-spacing: 7px;
 
+    text-transform: uppercase;
+
     color: #d5d0c7;
+
+}
+
+/* DROP ANNOUNCEMENT */
+
+.drop-section {
+
+    position: relative;
+
+    padding: 75px 20px;
+
+    text-align: center;
+
+    border-top: 1px solid #454545;
+
+    border-bottom: 1px solid #454545;
+
+    background:
+
+        linear-gradient(rgba(0,0,0,.94),
+
+        rgba(0,0,0,.96)),
+
+        #111;
+
+}
+
+.drop-label {
+
+    color: #c32431;
+
+    font-size: 13px;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 20px;
+
+}
+
+.drop-title {
+
+    font-size: clamp(40px, 9vw, 82px);
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    color: #e1dcd3;
+
+    text-shadow: 3px 3px #77131c;
 
     text-transform: uppercase;
 
 }
 
-.intro {
+.drop-number {
 
-    position: relative;
+    margin-top: 15px;
 
-    z-index: 10;
+    color: #999;
 
-    text-align: center;
+    font-size: 15px;
 
-    padding: 45px 20px;
-
-    border-top: 1px solid #333;
+    letter-spacing: 6px;
 
 }
 
-.intro h2 {
+/* COUNTDOWN */
 
-    font-size: 25px;
+.countdown-heading {
+
+    margin-top: 55px;
+
+    margin-bottom: 25px;
+
+    color: #c32431;
+
+    font-size: 14px;
 
     letter-spacing: 5px;
 
-    margin-bottom: 15px;
-
-    color: #b5212c;
+    text-transform: uppercase;
 
 }
 
-.intro p {
+.countdown {
 
-    color: #aaa;
+    display: flex;
 
-    letter-spacing: 2px;
+    justify-content: center;
 
-    line-height: 1.8;
+    flex-wrap: wrap;
 
-    font-size: 13px;
+    gap: 14px;
 
 }
 
-footer {
+.time-box {
 
-    position: relative;
+    min-width: 105px;
 
-    z-index: 10;
+    padding: 20px 12px;
+
+    border: 1px solid #555;
+
+    background: #101010;
+
+    box-shadow: 0 0 15px rgba(170,15,25,.12);
+
+}
+
+.time-box span {
+
+    display: block;
+
+}
+
+.time-number {
+
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+
+    color: #eee8df;
+
+    font-weight: bold;
+
+}
+
+.time-label {
+
+    margin-top: 8px;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #b62430;
+
+}
+
+.release-note {
+
+    margin-top: 30px;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    color: #888;
+
+}
+
+/* ABOUT */
+
+.about {
+
+    padding: 75px 20px;
 
     text-align: center;
 
-    padding: 25px;
+}
+
+.about h2 {
+
+    color: #c32431;
+
+    font-size: 28px;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 25px;
+
+}
+
+.about p {
+
+    max-width: 600px;
+
+    margin: auto;
+
+    color: #aaa;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    letter-spacing: 2px;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    border-top: 1px solid #333;
+
+    padding: 30px 15px;
+
+    text-align: center;
 
     color: #666;
 
     font-size: 11px;
 
-    letter-spacing: 3px;
+    letter-spacing: 4px;
 
 }
 
+/* MOBILE */
+
 @media (max-width: 600px) {
 
-    nav { gap: 18px; }
+    nav {
+
+        gap: 18px;
+
+    }
 
     nav a {
 
-        font-size: 11px;
+        font-size: 10px;
 
         letter-spacing: 2px;
 
     }
 
-    .main-logo { width: 96%; }
+    .hero {
+
+        min-height: 70vh;
+
+    }
+
+    .logo {
+
+        width: 100%;
+
+    }
 
     .tagline {
 
         font-size: 10px;
 
         letter-spacing: 4px;
+
+    }
+
+    .time-box {
+
+        min-width: 75px;
+
+        padding: 15px 8px;
+
+    }
+
+    .time-number {
+
+        font-size: 28px;
+
+    }
+
+    .time-label {
+
+        font-size: 8px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .drop-section {
+
+        padding: 55px 12px;
 
     }
 
@@ -318,57 +566,137 @@ footer {
 
 <header>
 
-<nav>
+    <nav>
 
-<a href="#home">HOME</a>
+        <a href="#home">Home</a>
 
-<a href="#collection">COLLECTION</a>
+        <a href="#drop">Drop 01</a>
 
-<a href="#about">ABOUT</a>
+        <a href="#about">About</a>
 
-</nav>
+    </nav>
 
 </header>
 
 <main>
 
+<!-- HOMEPAGE LOGO -->
+
 <section class="hero" id="home">
 
-<div class="paint"></div>
+    <div class="splashes"></div>
 
-<div class="logo-container">
+    <div class="logo-area">
 
-<img
+        <img
 
-src="IMG_8044(1).jpg"
+        src="xscension_grunge_metal_emblem.png"
 
-alt="Original XSCENSION Barbed Wire Logo"
+        alt="XSCENSION Barbed Wire Logo"
 
-class="main-logo">
+        class="logo">
 
-<div class="tagline">
+        <p class="tagline">
 
-REBELLION HAS NO LIMITS
+            Rebellion Has No Limits
 
-</div>
+        </p>
 
-</div>
+    </div>
 
 </section>
 
-<section class="intro" id="about">
+<!-- EGO DEATH COUNTDOWN -->
 
-<h2>XSCENSION</h2>
+<section class="drop-section" id="drop">
 
-<p>
+    <p class="drop-label">
 
-BUILT FROM REBELLION.<br>
+        THE FIRST COLLECTION
 
-CREATED WITHOUT LIMITS.<br>
+    </p>
 
-NEVER FOLLOW THE ORDINARY.
+    <h1 class="drop-title">
 
-</p>
+        EGO DEATH
+
+    </h1>
+
+    <p class="drop-number">
+
+        DROP 01
+
+    </p>
+
+    <h2 class="countdown-heading">
+
+        THE COUNTDOWN BEGINS
+
+    </h2>
+
+    <div class="countdown" id="countdown">
+
+        <div class="time-box">
+
+            <span class="time-number" id="days">120</span>
+
+            <span class="time-label">DAYS</span>
+
+        </div>
+
+        <div class="time-box">
+
+            <span class="time-number" id="hours">00</span>
+
+            <span class="time-label">HOURS</span>
+
+        </div>
+
+        <div class="time-box">
+
+            <span class="time-number" id="minutes">00</span>
+
+            <span class="time-label">MINUTES</span>
+
+        </div>
+
+        <div class="time-box">
+
+            <span class="time-number" id="seconds">00</span>
+
+            <span class="time-label">SECONDS</span>
+
+        </div>
+
+    </div>
+
+    <p class="release-note" id="release-note">
+
+        APRIL 25, 2027 · BE READY
+
+    </p>
+
+</section>
+
+<!-- BRAND STORY -->
+
+<section class="about" id="about">
+
+    <h2>WELCOME TO XSCENSION</h2>
+
+    <p>
+
+        BUILT FROM REBELLION.<br>
+
+        CREATED WITHOUT LIMITS.<br>
+
+        NEVER FOLLOW THE ORDINARY.<br><br>
+
+        THIS IS MORE THAN CLOTHING.
+
+        THIS IS A STATEMENT.
+
+    </p>
 
 </section>
 
@@ -376,11 +704,90 @@ NEVER FOLLOW THE ORDINARY.
 
 <footer>
 
-XSCENSION LLC © 2026
+    XSCENSION LLC © 2026
 
 </footer>
+
+<script>
+
+/* EGO DEATH RELEASE DATE
+
+   April 25, 2027 at midnight
+
+*/
+
+const releaseDate = new Date(2027, 3, 25, 0, 0, 0);
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    const difference = releaseDate - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("countdown").innerHTML =
+
+            "<h2>THE DROP IS LIVE</h2>";
+
+        document.getElementById("release-note").textContent =
+
+            "EGO DEATH DROP 01";
+
+        return;
+
+    }
+
+    const days = Math.floor(
+
+        difference / (1000 * 60 * 60 * 24)
+
+    );
+
+    const hours = Math.floor(
+
+        (difference / (1000 * 60 * 60)) % 24
+
+    );
+
+    const minutes = Math.floor(
+
+        (difference / (1000 * 60)) % 60
+
+    );
+
+    const seconds = Math.floor(
+
+        (difference / 1000) % 60
+
+    );
+
+    document.getElementById("days").textContent =
+
+        String(days).padStart(3, "0");
+
+    document.getElementById("hours").textContent =
+
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+
+        String(seconds).padStart(2, "0");
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
 
 </body>
 
 </html>
+
 
