@@ -1,0 +1,468 @@
+ DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>XSCENSION | Death Is Only The Beginning</title>
+
+<style>
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  background: #0b0b0b;
+
+  color: #d5d0c7;
+
+  font-family: Georgia, serif;
+
+  min-height: 100vh;
+
+}
+
+/* DISTRESSED BACKGROUND */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: .18;
+
+  background-image:
+
+    repeating-linear-gradient(
+
+      115deg,
+
+      transparent 0px,
+
+      transparent 8px,
+
+      #777 9px,
+
+      transparent 10px
+
+    );
+
+  z-index: 5;
+
+}
+
+/* NAVIGATION */
+
+header {
+
+  height: 85px;
+
+  padding: 15px 5%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border-bottom: 1px solid #393431;
+
+}
+
+.header-logo {
+
+  width: 190px;
+
+  max-height: 65px;
+
+  object-fit: contain;
+
+}
+
+nav {
+
+  display: flex;
+
+  gap: 35px;
+
+}
+
+nav a {
+
+  color: #d5d0c7;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  letter-spacing: 3px;
+
+}
+
+nav a:hover {
+
+  color: #a51e2b;
+
+}
+
+/* MAIN HERO */
+
+.hero {
+
+  min-height: 650px;
+
+  padding: 65px 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+
+    radial-gradient(
+
+      ellipse at 5% 20%,
+
+      rgba(130,0,20,.20),
+
+      transparent 30%
+
+    ),
+
+    radial-gradient(
+
+      ellipse at 95% 80%,
+
+      rgba(130,0,20,.12),
+
+      transparent 30%
+
+    ),
+
+    #0b0b0b;
+
+}
+
+.hero::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 250px;
+
+  height: 250px;
+
+  top: 5%;
+
+  left: -150px;
+
+  background: #a00020;
+
+  opacity: .15;
+
+  filter: blur(65px);
+
+}
+
+/* YOUR ACTUAL LOGO */
+
+.main-logo {
+
+  width: min(850px, 90vw);
+
+  max-height: 350px;
+
+  object-fit: contain;
+
+  position: relative;
+
+  z-index: 2;
+
+  filter: drop-shadow(0 4px 8px #000);
+
+}
+
+.tagline {
+
+  margin-top: 35px;
+
+  font-size: 13px;
+
+  letter-spacing: 7px;
+
+  color: #c5bdb0;
+
+  text-transform: uppercase;
+
+}
+
+.enter {
+
+  margin-top: 40px;
+
+  padding: 16px 30px;
+
+  color: #e0d8cb;
+
+  text-decoration: none;
+
+  border: 1px solid #71645c;
+
+  font-size: 11px;
+
+  letter-spacing: 4px;
+
+  transition: .3s;
+
+}
+
+.enter:hover {
+
+  background: #861c28;
+
+  border-color: #861c28;
+
+}
+
+/* COLLECTIONS */
+
+.collections {
+
+  padding: 35px 20px 55px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 55px;
+
+  border-top: 1px solid #393431;
+
+}
+
+.collections a {
+
+  color: #c8beb0;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  letter-spacing: 4px;
+
+  transition: .3s;
+
+}
+
+.collections a:hover {
+
+  color: #a51e2b;
+
+}
+
+.divider {
+
+  color: #81766d;
+
+}
+
+/* FOOTER */
+
+footer {
+
+  text-align: center;
+
+  padding: 20px;
+
+  color: #625b54;
+
+  font-size: 10px;
+
+  letter-spacing: 3px;
+
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+  header {
+
+    height: auto;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+  }
+
+  nav {
+
+    gap: 18px;
+
+  }
+
+  nav a {
+
+    font-size: 10px;
+
+  }
+
+  .hero {
+
+    min-height: 540px;
+
+  }
+
+  .main-logo {
+
+    width: 95%;
+
+  }
+
+  .tagline {
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+  }
+
+  .collections {
+
+    gap: 13px;
+
+    flex-wrap: wrap;
+
+  }
+
+  .collections a {
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <a href="#">
+
+    <img src="logo.png" class="header-logo" alt="XSCENSION Logo">
+
+  </a>
+
+  <nav>
+
+    <a href="#collections">SHOP</a>
+
+    <a href="#collections">COLLECTIONS</a>
+
+    <a href="#about">ABOUT</a>
+
+  </nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+  <img
+
+    src="logo.png"
+
+    class="main-logo"
+
+    alt="Original XSCENSION Barbed Wire Logo"
+
+  >
+
+  <p class="tagline">
+
+    Death Is Only The Beginning.
+
+  </p>
+
+  <a href="#collections" class="enter">
+
+    ENTER THE UNDERGROUND →
+
+  </a>
+
+</section>
+
+<section class="collections" id="collections">
+
+  <a href="#ego-death">EGO DEATH</a>
+
+  <span class="divider">|</span>
+
+  <a href="#rebirth">REBIRTH</a>
+
+  <span class="divider">|</span>
+
+  <a href="#bloodrise">BLOODRISE</a>
+
+</section>
+
+<section id="about" style="text-align:center;padding:45px 20px;">
+
+  <p style="letter-spacing:4px;font-size:11px;">
+
+    NOT JUST CLOTHING. A TRANSFORMATION.
+
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+
+  XSCENSION © 2026
+
+</footer>
+
+</body>
+
+</html>
+
