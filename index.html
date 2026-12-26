@@ -1,468 +1,203 @@
- DOCTYPE html>
-
+!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>XSCENSION | Death Is Only The Beginning</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XSCENSION | Official</title>
 <style>
-
-* {
-
-  margin: 0;
-
-  padding: 0;
-
-  box-sizing: border-box;
-
+:root {
+--bg: #0b0b0d;
+--ink: #f4f4f6;
+--red: #e11d48;
+--cyan: #06b6d4;
+--pink: #ec4899;
+--yellow: #facc15;
+--acid: #d9f99d;
 }
 
+* { box-sizing: border-box; }
+
+html, body {
+margin: 0;
+min-height: 100%;
+background-color: var(--bg);
+color: var(--ink);
+font-family: system-ui, -apple-system, sans-serif;
+text-align: center;
+overflow-x: hidden;
+}
+
+/* Full-page 2000s punk grunge + paint splatter background */
 body {
-
-  background: #0b0b0b;
-
-  color: #d5d0c7;
-
-  font-family: Georgia, serif;
-
-  min-height: 100vh;
-
+position: relative;
+background-image:
+radial-gradient(ellipse 340px 210px at 14% 18%, rgba(225, 29, 72, 0.34), transparent 72%),
+radial-gradient(ellipse 290px 190px at 84% 16%, rgba(6, 182, 212, 0.28), transparent 72%),
+radial-gradient(ellipse 380px 240px at 52% 48%, rgba(236, 72, 153, 0.22), transparent 75%),
+radial-gradient(ellipse 320px 220px at 22% 82%, rgba(250, 204, 21, 0.16), transparent 74%),
+radial-gradient(ellipse 360px 240px at 82% 80%, rgba(225, 29, 72, 0.25), transparent 75%),
+repeating-linear-gradient(
+-18deg,
+rgba(255, 255, 255, 0.018) 0px,
+rgba(255, 255, 255, 0.018) 2px,
+transparent 2px,
+transparent 9px
+),
+linear-gradient(180deg, #09090b 0%, #111115 50%, #09090b 100%);
 }
 
-/* DISTRESSED BACKGROUND */
-
-body::before {
-
-  content: "";
-
-  position: fixed;
-
-  inset: 0;
-
-  pointer-events: none;
-
-  opacity: .18;
-
-  background-image:
-
-    repeating-linear-gradient(
-
-      115deg,
-
-      transparent 0px,
-
-      transparent 8px,
-
-      #777 9px,
-
-      transparent 10px
-
-    );
-
-  z-index: 5;
-
+/* Procedural SVG paint splatters & drips layered over the backdrop */
+.splatter-layer {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 0;
+opacity: 0.72;
+mix-blend-mode: screen;
 }
 
-/* NAVIGATION */
-
-header {
-
-  height: 85px;
-
-  padding: 15px 5%;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  border-bottom: 1px solid #393431;
-
+.wrap {
+position: relative;
+z-index: 1;
+max-width: 1080px;
+margin: 0 auto;
+padding: 28px 16px 64px;
 }
 
-.header-logo {
-
-  width: 190px;
-
-  max-height: 65px;
-
-  object-fit: contain;
-
+.brand-logo {
+display: block;
+max-width: 520px;
+width: 100%;
+height: auto;
+margin: 0 auto 20px;
+filter:
+drop-shadow(0 0 18px rgba(225, 29, 72, 0.35))
+drop-shadow(0 10px 24px rgba(0, 0, 0, 0.85));
 }
 
 nav {
-
-  display: flex;
-
-  gap: 35px;
-
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 18px;
+margin-bottom: 28px;
+font-weight: 800;
+letter-spacing: 0.1em;
 }
 
 nav a {
-
-  color: #d5d0c7;
-
-  text-decoration: none;
-
-  font-size: 12px;
-
-  letter-spacing: 3px;
-
+color: var(--ink);
+text-decoration: none;
+padding: 4px 8px;
+border-bottom: 2px solid transparent;
 }
 
 nav a:hover {
-
-  color: #a51e2b;
-
+border-bottom-color: var(--red);
+color: var(--acid);
 }
 
-/* MAIN HERO */
-
-.hero {
-
-  min-height: 650px;
-
-  padding: 65px 20px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: center;
-
-  text-align: center;
-
-  position: relative;
-
-  overflow: hidden;
-
-  background:
-
-    radial-gradient(
-
-      ellipse at 5% 20%,
-
-      rgba(130,0,20,.20),
-
-      transparent 30%
-
-    ),
-
-    radial-gradient(
-
-      ellipse at 95% 80%,
-
-      rgba(130,0,20,.12),
-
-      transparent 30%
-
-    ),
-
-    #0b0b0b;
-
+.stage {
+min-height: 360px;
+border: 2px solid rgba(255, 255, 255, 0.16);
+background:
+radial-gradient(circle at 30% 40%, rgba(225, 29, 72, 0.2), transparent 55%),
+radial-gradient(circle at 75% 60%, rgba(6, 182, 212, 0.18), transparent 55%),
+rgba(11, 11, 13, 0.78);
+box-shadow: 10px 10px 0 rgba(225, 29, 72, 0.55), -6px -6px 0 rgba(6, 182, 212, 0.28);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 36px 20px;
 }
 
-.hero::before {
-
-  content: "";
-
-  position: absolute;
-
-  width: 250px;
-
-  height: 250px;
-
-  top: 5%;
-
-  left: -150px;
-
-  background: #a00020;
-
-  opacity: .15;
-
-  filter: blur(65px);
-
+.countdown-label {
+font-size: 0.85rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--acid);
+margin-bottom: 10px;
+font-weight: 700;
 }
 
-/* YOUR ACTUAL LOGO */
-
-.main-logo {
-
-  width: min(850px, 90vw);
-
-  max-height: 350px;
-
-  object-fit: contain;
-
-  position: relative;
-
-  z-index: 2;
-
-  filter: drop-shadow(0 4px 8px #000);
-
+#countdown {
+font-size: clamp(1.6rem, 4.5vw, 3rem);
+font-weight: 900;
+letter-spacing: 0.14em;
+text-shadow: 3px 3px 0 var(--red), -2px -2px 0 rgba(6, 182, 212, 0.65);
 }
-
-.tagline {
-
-  margin-top: 35px;
-
-  font-size: 13px;
-
-  letter-spacing: 7px;
-
-  color: #c5bdb0;
-
-  text-transform: uppercase;
-
-}
-
-.enter {
-
-  margin-top: 40px;
-
-  padding: 16px 30px;
-
-  color: #e0d8cb;
-
-  text-decoration: none;
-
-  border: 1px solid #71645c;
-
-  font-size: 11px;
-
-  letter-spacing: 4px;
-
-  transition: .3s;
-
-}
-
-.enter:hover {
-
-  background: #861c28;
-
-  border-color: #861c28;
-
-}
-
-/* COLLECTIONS */
-
-.collections {
-
-  padding: 35px 20px 55px;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  gap: 55px;
-
-  border-top: 1px solid #393431;
-
-}
-
-.collections a {
-
-  color: #c8beb0;
-
-  text-decoration: none;
-
-  font-size: 13px;
-
-  letter-spacing: 4px;
-
-  transition: .3s;
-
-}
-
-.collections a:hover {
-
-  color: #a51e2b;
-
-}
-
-.divider {
-
-  color: #81766d;
-
-}
-
-/* FOOTER */
-
-footer {
-
-  text-align: center;
-
-  padding: 20px;
-
-  color: #625b54;
-
-  font-size: 10px;
-
-  letter-spacing: 3px;
-
-}
-
-/* MOBILE */
-
-@media(max-width:650px) {
-
-  header {
-
-    height: auto;
-
-    flex-direction: column;
-
-    gap: 20px;
-
-  }
-
-  nav {
-
-    gap: 18px;
-
-  }
-
-  nav a {
-
-    font-size: 10px;
-
-  }
-
-  .hero {
-
-    min-height: 540px;
-
-  }
-
-  .main-logo {
-
-    width: 95%;
-
-  }
-
-  .tagline {
-
-    font-size: 10px;
-
-    letter-spacing: 4px;
-
-  }
-
-  .collections {
-
-    gap: 13px;
-
-    flex-wrap: wrap;
-
-  }
-
-  .collections a {
-
-    font-size: 10px;
-
-    letter-spacing: 2px;
-
-  }
-
-}
-
 </style>
-
 </head>
-
 <body>
+<svg class="splatter-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<!-- Red splatters & drips -->
+<g fill="#e11d48">
+<circle cx="190" cy="170" r="46" opacity="0.55" />
+<circle cx="145" cy="215" r="14" opacity="0.7" />
+<circle cx="242" cy="135" r="10" opacity="0.65" />
+<rect x="176" y="180" width="9" height="150" rx="4" opacity="0.6" />
+<rect x="206" y="190" width="6" height="95" rx="3" opacity="0.5" />
+<circle cx="1230" cy="690" r="58" opacity="0.45" />
+<rect x="1215" y="710" width="10" height="165" rx="5" opacity="0.5" />
+</g>
+<!-- Cyan splatters -->
+<g fill="#06b6d4">
+<circle cx="1180" cy="195" r="40" opacity="0.45" />
+<circle cx="1125" cy="160" r="12" opacity="0.6" />
+<circle cx="1240" cy="245" r="9" opacity="0.55" />
+<rect x="1172" y="210" width="7" height="120" rx="3" opacity="0.45" />
+</g>
+<!-- Pink & yellow accents -->
+<g fill="#ec4899" opacity="0.4">
+<circle cx="420" cy="740" r="36" />
+<circle cx="468" cy="775" r="11" />
+</g>
+<g fill="#facc15" opacity="0.32">
+<circle cx="960" cy="130" r="24" />
+<rect x="955" y="140" width="6" height="90" rx="3" />
+</g>
+</svg>
 
+<div class="wrap">
 <header>
-
-  <a href="#">
-
-    <img src="IMG_8044(1).jpg" class="header-logo" alt="XSCENSION Logo">
-
-  </a>
-
-  <nav>
-
-    <a href="#collections">SHOP</a>
-
-    <a href="#collections">COLLECTIONS</a>
-
-    <a href="#about">ABOUT</a>
-
-  </nav>
-
+<img src="./assets/logo.png" alt="XSCENSION logo" class="brand-logo" />
+<nav>
+<a href="#shop">[ SHOP ]</a>
+<a href="#lookbook">[ LOOKBOOK ]</a>
+<a href="#archive">[ ARCHIVE ]</a>
+<a href="#cart">[ CART (0) ]</a>
+<a href="#contact">[ CONTACT ]</a>
+</nav>
 </header>
 
-<main>
-
-<section class="hero">
-
-  <img
-
-    src="IMG_8044(1).jpg"
-
-    class="main-logo"
-
-    alt="Original XSCENSION Barbed Wire Logo"
-
-  >
-
-  <p class="tagline">
-
-    Death Is Only The Beginning.
-
-  </p>
-
-  <a href="#collections" class="enter">
-
-    ENTER THE UNDERGROUND →
-
-  </a>
-
-</section>
-
-<section class="collections" id="collections">
-
-  <a href="#ego-death">EGO DEATH</a>
-
-  <span class="divider">|</span>
-
-  <a href="#rebirth">REBIRTH</a>
-
-  <span class="divider">|</span>
-
-  <a href="#bloodrise">BLOODRISE</a>
-
-</section>
-
-<section id="about" style="text-align:center;padding:45px 20px;">
-
-  <p style="letter-spacing:4px;font-size:11px;">
-
-    NOT JUST CLOTHING. A TRANSFORMATION.
-
-  </p>
-
-</section>
-
+<main class="stage">
+<div class="countdown-label">Next Drop Countdown</div>
+<div id="countdown" aria-live="polite">Loading...</div>
 </main>
+</div>
 
-<footer>
+<script>
+const targetDate = new Date("2027-04-26T00:00:00").getTime();
+const el = document.getElementById("countdown");
 
-  XSCENSION © 2026
+function updateCountdown() {
+const diff = targetDate - Date.now();
+if (diff <= 0) {
+el.textContent = "DROP IS LIVE";
+return;
+}
+const d = Math.floor(diff / 86400000);
+const h = Math.floor((diff / 3600000) % 24);
+const m = Math.floor((diff / 60000) % 60);
+const s = Math.floor((diff / 1000) % 60);
+el.textContent = `${d}D : ${String(h).padStart(2, "0")}H : ${String(m).padStart(2, "0")}M : ${String(s).padStart(2, "0")}S`;
+}
 
-</footer>
-
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
 </body>
-
 </html>
-
