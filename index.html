@@ -4,10 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>XSCENSION - EGO DEATH | Drop 01</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:wght@400;600;700&display=swap');
-
+/* Base reset & dark punk/alt-rock diagonal hatch theme */
 * {
 box-sizing: border-box;
 margin: 0;
@@ -33,98 +34,196 @@ transparent 12px
 );
 }
 
-/* Sticky Top Navigation */
+/* Sticky single-row, non-wrapping top nav bar */
 .site-nav {
 position: sticky;
 top: 0;
-z-index: 20;
+z-index: 30;
 display: flex;
-flex-wrap: wrap;
+flex-wrap: nowrap;
 justify-content: space-between;
 align-items: center;
 gap: 12px;
-padding: 14px 20px;
-background: rgba(8, 8, 8, 0.92);
+padding: 13px 18px;
+background: rgba(8, 8, 8, 0.94);
 border-bottom: 1px solid rgba(240, 240, 240, 0.14);
 backdrop-filter: blur(8px);
+overflow-x: auto;
+scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar {
+display: none;
 }
 
 .brand-mark {
 font-family: 'Cinzel', Georgia, serif;
 font-weight: 900;
-letter-spacing: 0.18em;
+letter-spacing: 0.16em;
 color: #f0f0f0;
 text-decoration: none;
-font-size: 0.95rem;
+font-size: clamp(0.82rem, 2.2vw, 0.96rem);
+white-space: nowrap;
+flex-shrink: 0;
 }
 
 .nav-links {
 display: flex;
-flex-wrap: wrap;
-gap: 16px;
+flex-wrap: nowrap;
+gap: clamp(10px, 2vw, 18px);
 align-items: center;
-font-size: 0.78rem;
-letter-spacing: 0.14em;
+font-size: clamp(0.68rem, 1.6vw, 0.78rem);
+letter-spacing: 0.12em;
+flex-shrink: 0;
 }
 
 .nav-links a {
 color: #f0f0f0;
 text-decoration: none;
+white-space: nowrap;
 transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
-color: #e11d48;
+.nav-links a:hover,
+.nav-links a:focus-visible {
+color: #e84a27;
+outline: none;
 }
 
 .cart-pill {
 border: 1px solid #e11d48;
+border-radius: 6px;
 padding: 4px 8px;
 font-weight: 700;
-border-radius: 4px;
+white-space: nowrap;
 }
 
-/* Inline SVG Punk Scribbles Background */
+/* Contained Inline SVG Punk Scribbles Layer */
 .punk-bg-layer {
 position: fixed;
 inset: 0;
-width: 100%;
-height: 100%;
+width: 100vw;
+height: 100vh;
+max-width: 100vw;
 pointer-events: none;
 z-index: 0;
-opacity: 0.45;
+opacity: 0.24;
+overflow: hidden;
+}
+
+/* Margin Scribble Accents (strictly non-interactive & non-overlapping) */
+.section-scribble {
+position: absolute;
+pointer-events: none;
+user-select: none;
+z-index: 1;
+opacity: 0.72;
+}
+
+.scribble-pin-left {
+top: 96px;
+left: 6px;
+width: 54px;
+height: 36px;
+transform: rotate(-18deg);
+}
+
+.scribble-bolt-right {
+top: 56px;
+right: 8px;
+width: 34px;
+height: 62px;
+transform: rotate(12deg);
+}
+
+.scribble-tally-left {
+bottom: 24px;
+left: 8px;
+width: 68px;
+height: 34px;
+transform: rotate(-5deg);
+}
+
+.scribble-star-top {
+top: 12px;
+right: 18px;
+width: 44px;
+height: 44px;
+transform: rotate(15deg);
+}
+
+.scribble-drip-card {
+top: -6px;
+right: 14px;
+width: 52px;
+height: 40px;
+opacity: 0.65;
+}
+
+.scribble-cross-events {
+top: 14px;
+right: 12px;
+width: 42px;
+height: 54px;
+transform: rotate(-9deg);
 }
 
 section,
-.barbed-wire-divider {
+.barbed-wire-divider,
+.site-footer {
 position: relative;
-z-index: 1;
+z-index: 2;
 }
 
 section {
-padding: 48px 18px;
+padding: 44px 18px;
 max-width: 960px;
 margin: 0 auto;
+width: 100%;
 }
 
-/* Hero */
+/* Centered hero section */
 .hero {
+position: relative;
 text-align: center;
-padding-top: 28px;
+padding-top: 34px;
 padding-bottom: 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+
+.scribble-text {
+display: inline-block;
+font-family: 'Cinzel', Georgia, serif;
+font-size: 0.8rem;
+letter-spacing: 0.22em;
+color: #e5e5e5;
+opacity: 0.86;
+pointer-events: none;
+user-select: none;
+}
+
+.scribble-chaos {
+align-self: flex-start;
+margin-left: clamp(4px, 3vw, 28px);
+margin-bottom: -6px;
+transform: rotate(-12deg);
 }
 
 .rebellion-line {
-letter-spacing: 0.28em;
-font-size: 0.78rem;
+letter-spacing: clamp(0.16em, 0.5vw, 0.28em);
+font-size: clamp(0.7rem, 2vw, 0.82rem);
 color: #f4f4f4;
 text-transform: uppercase;
-margin-bottom: 12px;
+margin-bottom: 10px;
+max-width: 100%;
 }
 
 .kicker {
-letter-spacing: 0.26em;
-font-size: 0.78rem;
+letter-spacing: clamp(0.16em, 0.5vw, 0.26em);
+font-size: clamp(0.7rem, 2vw, 0.8rem);
 color: #e84a27;
 opacity: 0.98;
 margin-bottom: 10px;
@@ -134,56 +233,46 @@ font-weight: 600;
 
 .hero-title {
 font-family: 'Cinzel', Georgia, serif;
-font-size: clamp(2.6rem, 7.6vw, 4.9rem);
+font-size: clamp(2.2rem, 7.2vw, 4.9rem);
 font-weight: 900;
-letter-spacing: 0.1em;
+letter-spacing: clamp(0.05em, 0.25vw, 0.1em);
 color: #ffffff;
-line-height: 1.04;
+line-height: 1.05;
+max-width: 100%;
 text-shadow:
 0 3px 0 #e84a27,
 0 0 18px rgba(232, 74, 39, 0.35);
 }
 
 .drop-label {
-margin-top: 14px;
-letter-spacing: 0.34em;
-font-size: 0.88rem;
+margin-top: 12px;
+letter-spacing: 0.32em;
+font-size: 0.86rem;
 color: #f4f4f4;
 opacity: 0.95;
 }
 
-.scribble-text {
-display: inline-block;
-font-family: 'Cinzel', Georgia, serif;
-font-size: 0.82rem;
-letter-spacing: 0.22em;
-color: #e5e5e5;
-opacity: 0.88;
-}
-
-.scribble-chaos {
-position: relative;
-top: 108px;
-left: 2%;
-transform: rotate(-16deg);
-}
-
-.scribble-rebel {
-display: block;
-text-align: right;
-margin-top: 14px;
-transform: rotate(-8deg);
-}
-
-/* Countdown Section */
+/* Live countdown section */
 #countdown {
+position: relative;
 padding-top: 14px;
 padding-bottom: 36px;
 }
 
+.scribble-thirteen {
+position: absolute;
+right: clamp(6px, 3vw, 24px);
+top: 0;
+width: 64px;
+height: 50px;
+transform: rotate(11deg);
+opacity: 0.86;
+pointer-events: none;
+}
+
 .countdown-heading {
 text-align: center;
-letter-spacing: 0.26em;
+letter-spacing: 0.24em;
 font-size: 0.82rem;
 color: #e84a27;
 font-weight: 600;
@@ -193,7 +282,7 @@ text-transform: uppercase;
 
 .countdown-grid {
 display: grid;
-grid-template-columns: repeat(4, minmax(68px, 1fr));
+grid-template-columns: repeat(4, minmax(64px, 1fr));
 gap: 10px;
 max-width: 560px;
 margin: 0 auto;
@@ -202,21 +291,21 @@ margin: 0 auto;
 .countdown-box {
 padding: 16px 4px;
 border: 1px solid rgba(240, 240, 240, 0.28);
-background: rgba(16, 16, 16, 0.82);
+background: rgba(16, 16, 16, 0.88);
 text-align: center;
 border-radius: 6px;
 }
 
 .countdown-value {
 font-family: 'Cinzel', Georgia, serif;
-font-size: clamp(1.5rem, 4vw, 2.3rem);
+font-size: clamp(1.4rem, 4vw, 2.3rem);
 font-weight: 900;
 color: #ffffff;
 }
 
 .countdown-unit {
 margin-top: 4px;
-font-size: 0.7rem;
+font-size: 0.68rem;
 letter-spacing: 0.18em;
 color: #e84a27;
 text-transform: uppercase;
@@ -229,15 +318,24 @@ letter-spacing: 0.2em;
 font-size: 0.82rem;
 }
 
-/* Barbed Wire Divider */
+.scribble-rebel {
+display: block;
+text-align: right;
+margin-top: 14px;
+margin-right: clamp(4px, 2vw, 16px);
+transform: rotate(-7deg);
+}
+
+/* Barbed-wire SVG divider */
 .barbed-wire-divider {
 display: block;
 width: 100%;
+max-width: 1200px;
 height: 28px;
-margin: 12px 0;
+margin: 10px auto;
 }
 
-/* Lookbook */
+/* Lookbook section */
 .section-head {
 text-align: center;
 margin-bottom: 28px;
@@ -258,8 +356,9 @@ gap: 18px;
 }
 
 .product-card {
+position: relative;
 border: 1px solid rgba(240, 240, 240, 0.2);
-background: rgba(15, 15, 15, 0.88);
+background: rgba(15, 15, 15, 0.92);
 padding: 16px;
 border-radius: 8px;
 }
@@ -331,15 +430,22 @@ cursor: pointer;
 transition: opacity 0.2s ease;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus-visible {
 opacity: 0.9;
+outline: none;
 }
 
-/* Live Events Tabs */
+/* Interactive Live Events tabs */
+.events-section {
+position: relative;
+}
+
 .events-kicker {
 letter-spacing: 0.18em;
 font-size: 0.75rem;
-opacity: 0.75;
+color: #e84a27;
+opacity: 0.95;
 }
 
 .events-title {
@@ -367,14 +473,15 @@ font-family: inherit;
 transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.event-tab.is-active {
+.event-tab.is-active,
+.event-tab[aria-selected="true"] {
 border-color: #e11d48;
 background: rgba(225, 29, 72, 0.16);
 }
 
 .event-card {
 border: 1px solid rgba(240, 240, 240, 0.2);
-background: rgba(15, 15, 15, 0.88);
+background: rgba(15, 15, 15, 0.92);
 border-radius: 8px;
 padding: 16px;
 margin-bottom: 12px;
@@ -396,7 +503,7 @@ font-size: 0.9rem;
 opacity: 0.8;
 }
 
-/* Cart Feedback Toast (replaces alert()) */
+/* Toast notification */
 .cart-toast {
 position: fixed;
 bottom: 20px;
@@ -422,7 +529,7 @@ transform: translateY(0);
 /* About & Footer */
 .about-box {
 border: 1px solid rgba(240, 240, 240, 0.18);
-background: rgba(15, 15, 15, 0.85);
+background: rgba(15, 15, 15, 0.88);
 border-radius: 8px;
 padding: 20px;
 line-height: 1.65;
@@ -432,13 +539,13 @@ line-height: 1.65;
 text-align: center;
 padding: 28px 18px 44px;
 font-size: 0.8rem;
-opacity: 0.7;
+opacity: 0.72;
 border-top: 1px solid rgba(240, 240, 240, 0.12);
 }
 </style>
 </head>
 <body>
-<!-- Sticky Top Navigation -->
+<!-- Single-row sticky top navigation -->
 <header class="site-nav">
 <a class="brand-mark" href="#top">XSCENSION</a>
 <nav class="nav-links" aria-label="Primary">
@@ -450,27 +557,56 @@ border-top: 1px solid rgba(240, 240, 240, 0.12);
 </nav>
 </header>
 
-<!-- Background Punk Rock Scribbles Layer (Inline SVG) -->
+<!-- Contained Background Punk Rock Scribbles Layer -->
 <svg class="punk-bg-layer" viewBox="0 0 800 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g stroke="#d8d8d8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12,0 L28,220 L10,480 L30,760 L8,1120 L24,1600" stroke-width="1.2" opacity="0.4" />
-<path d="M788,0 L772,310 L792,690 L770,1040 L788,1600" stroke-width="1.2" opacity="0.4" />
-<g transform="translate(55, 70) rotate(-18)" stroke-width="2.2">
-<path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z" />
-<path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z" />
+<path d="M12,0 L28,220 L10,480 L30,760 L8,1120 L24,1600" stroke-width="1.2" opacity="0.45" />
+<path d="M788,0 L772,310 L792,690 L770,1040 L788,1600" stroke-width="1.2" opacity="0.45" />
+<g transform="translate(65, 110) rotate(-14)" stroke-width="1.8" opacity="0.5">
+<path d="M-18,-14 L18,14 M18,-14 L-18,14" />
 </g>
-<g transform="translate(720, 85) rotate(12)" stroke-width="3">
+<g transform="translate(730, 140) rotate(12)" stroke-width="1.8" opacity="0.5">
+<path d="M-16,-16 L16,16 M16,-16 L-16,16" />
+</g>
+<g transform="translate(92, 620) rotate(9)" stroke-width="1.6" opacity="0.45">
+<path d="M-12,-12 L12,12 M12,-12 L-12,12 M-15,0 L-8,0 M8,0 L15,0" />
+</g>
+<g transform="translate(705, 760) rotate(-11)" stroke-width="1.7" opacity="0.45">
+<path d="M0,-18 L0,18 M-13,-6 L13,-6" stroke="#e84a27" />
+</g>
+<g transform="translate(84, 1180) rotate(-7)" stroke-width="1.5" opacity="0.42">
+<path d="M0,-16 L4,-4 L17,-4 L7,4 L11,17 L0,9 L-11,17 L-7,4 L-17,-4 L-4,-4 Z" />
+</g>
+<g transform="translate(718, 1290) rotate(14)" stroke-width="1.6" opacity="0.45">
+<path d="M-14,-10 L14,10 M14,-10 L-14,10" />
+</g>
+<!-- Subtle splatter marks -->
+<circle cx="140" cy="390" r="2.2" fill="#d8d8d8" opacity="0.35" />
+<circle cx="152" cy="402" r="1.2" fill="#e84a27" opacity="0.4" />
+<circle cx="654" cy="980" r="2.5" fill="#d8d8d8" opacity="0.35" />
+<circle cx="640" cy="994" r="1.4" fill="#e84a27" opacity="0.4" />
+</g>
+</svg>
+
 <!-- Barbed Wire Divider Above Hero -->
 <svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g stroke="#d8d8d8" fill="none" stroke-width="1.5">
 <path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14" />
-<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24 M910,4 L922,24 M922,4 L910,24" />
+<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24 M920,4 L932,24 M932,4 L920,24" />
 </g>
 </svg>
 
 <!-- Hero -->
 <section id="top" class="hero">
-<span class="scribble-text scribble-chaos">35 / CHAOS</span>
+<span class="scribble-text scribble-chaos">CHAOS</span>
+<svg class="section-scribble scribble-pin-left" viewBox="0 0 90 56" fill="none" aria-hidden="true">
+<path d="M12,34 C8,22 24,14 66,22 C76,24 78,34 68,38 L24,30" stroke="#e5e5e5" stroke-width="2" stroke-linecap="round" />
+<circle cx="15" cy="34" r="5" stroke="#e84a27" stroke-width="1.8" />
+<path d="M62,21 L76,25" stroke="#e5e5e5" stroke-width="1.6" stroke-linecap="round" />
+</svg>
+<svg class="section-scribble scribble-star-top" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+<path d="M32,8 L38,24 L55,24 L41,34 L46,51 L32,41 L18,51 L23,34 L9,24 L26,24 Z" stroke="#e84a27" stroke-width="1.8" stroke-linejoin="round" />
+</svg>
 <div class="rebellion-line">REBELLION HAS NO LIMITS</div>
 <div class="kicker">THE FIRST COLLECTION</div>
 <h1 class="hero-title">EGO DEATH</h1>
@@ -479,6 +615,17 @@ border-top: 1px solid rgba(240, 240, 240, 0.12);
 
 <!-- Live Countdown Section -->
 <section id="countdown" aria-label="Drop 01 Countdown">
+<svg class="scribble-thirteen" viewBox="0 0 84 64" fill="none" aria-hidden="true">
+<path d="M14,16 L24,10 L22,52" stroke="#e5e5e5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M36,14 C48,10 62,12 58,24 C55,31 45,32 42,32 C54,32 64,38 60,49 C56,56 42,56 34,50" stroke="#e5e5e5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18,22 L28,18" stroke="#e84a27" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+</svg>
+<svg class="section-scribble scribble-bolt-right" viewBox="0 0 48 88" fill="none" aria-hidden="true">
+<path d="M28,6 L10,44 L25,44 L16,82 L40,38 L24,38 Z" stroke="#e84a27" stroke-width="2" stroke-linejoin="round" />
+</svg>
+<svg class="section-scribble scribble-tally-left" viewBox="0 0 100 48" fill="none" aria-hidden="true">
+<path d="M14,10 L12,38 M26,10 L25,38 M38,10 L37,38 M50,10 L49,38 M8,30 L58,18" stroke="#e5e5e5" stroke-width="2" stroke-linecap="round" />
+</svg>
 <div class="countdown-heading">THE COUNTDOWN BEGINS</div>
 <div class="countdown-grid">
 <div class="countdown-box">
@@ -502,11 +649,11 @@ border-top: 1px solid rgba(240, 240, 240, 0.12);
 <span class="scribble-text scribble-rebel">REBEL</span>
 </section>
 
-<!-- Barbed Wire Divider -->
+<!-- Barbed-Wire SVG Divider -->
 <svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g stroke="#d0d0d0" fill="none" stroke-width="1.5">
 <path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14" />
-<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24" />
+<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24 M920,4 L932,24 M932,4 L920,24" />
 </g>
 </svg>
 
@@ -518,8 +665,11 @@ border-top: 1px solid rgba(240, 240, 240, 0.12);
 </div>
 
 <div class="product-grid">
-<!-- Item 2: Ego Death Studded Belt -->
+<!-- Item 1: Ego Death Studded Belt -->
 <div class="product-card">
+<svg class="section-scribble scribble-drip-card" viewBox="0 0 72 54" fill="none" aria-hidden="true">
+<path d="M8,6 H64 M18,6 V34 C18,39 24,39 24,34 V6 M38,6 V44 C38,49 44,49 44,44 V6 M54,6 V24" stroke="#e84a27" stroke-width="2" stroke-linecap="round" />
+</svg>
 <div class="product-img-placeholder">
 <span>02</span>
 Add Photo: belt1.jpg
@@ -541,7 +691,7 @@ Add Photo: belt1.jpg
 </div>
 </div>
 
-<!-- Item 3: Blood Drip Logo Belt -->
+<!-- Item 2: Blood Drip Logo Belt -->
 <div class="product-card">
 <div class="product-img-placeholder">
 <span>03</span>
@@ -566,24 +716,36 @@ Add Photo: belt2.jpg
 </div>
 </section>
 
+<!-- Barbed-Wire SVG Divider -->
+<svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke="#d0d0d0" fill="none" stroke-width="1.5">
+<path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14" />
+<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24 M920,4 L932,24 M932,4 L920,24" />
+</g>
+</svg>
+
 <!-- Live Events / Local Pop-Ups Section -->
 <section id="events" class="events-section">
+<svg class="section-scribble scribble-cross-events" viewBox="0 0 56 72" fill="none" aria-hidden="true">
+<path d="M28,8 V64 M10,24 H46" stroke="#e5e5e5" stroke-width="2.2" stroke-linecap="round" />
+<path d="M22,16 L34,16 M22,52 L34,52" stroke="#e84a27" stroke-width="1.6" stroke-linecap="round" />
+</svg>
 <div class="events-kicker">DROP 01 TOUR &amp; POP-UPS</div>
 <h2 class="events-title">LIVE EVENTS</h2>
 
 <div class="events-tabs" role="tablist" aria-label="Live Events Tabs">
-<button class="event-tab is-active" type="button" role="tab" aria-selected="true" data-event-tab="upcoming">
+<button class="event-tab is-active" type="button" role="tab" aria-selected="true" id="tab-upcoming" aria-controls="panel-upcoming" data-event-tab="upcoming">
 Upcoming Pop-Ups
 </button>
-<button class="event-tab" type="button" role="tab" aria-selected="false" data-event-tab="past">
+<button class="event-tab" type="button" role="tab" aria-selected="false" id="tab-past" aria-controls="panel-past" data-event-tab="past">
 Past Stops
 </button>
-<button class="event-tab" type="button" role="tab" aria-selected="false" data-event-tab="vendor">
+<button class="event-tab" type="button" role="tab" aria-selected="false" id="tab-vendor" aria-controls="panel-vendor" data-event-tab="vendor">
 Vendor Info
 </button>
 </div>
 
-<div class="event-panel is-active" data-event-panel="upcoming">
+<div class="event-panel is-active" id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" data-event-panel="upcoming">
 <div class="event-card">
 <div class="event-date">MAY 15, 2027</div>
 <div class="event-name">EGO DEATH Drop 01 Launch Pop-Up</div>
@@ -591,7 +753,7 @@ Vendor Info
 </div>
 </div>
 
-<div class="event-panel" data-event-panel="past" hidden>
+<div class="event-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past" data-event-panel="past" hidden>
 <div class="event-card">
 <div class="event-date">ARCHIVE</div>
 <div class="event-name">Previous Market &amp; Pop-Up Appearances</div>
@@ -599,7 +761,7 @@ Vendor Info
 </div>
 </div>
 
-<div class="event-panel" data-event-panel="vendor" hidden>
+<div class="event-panel" id="panel-vendor" role="tabpanel" aria-labelledby="tab-vendor" data-event-panel="vendor" hidden>
 <div class="event-card">
 <div class="event-date">BOOKINGS &amp; TABLES</div>
 <div class="event-name">Custom Belt Fittings &amp; Pop-Up Inquiries</div>
@@ -608,7 +770,7 @@ Vendor Info
 </div>
 </section>
 
-<!-- About Section -->
+<!-- About & Footer -->
 <section id="about">
 <div class="about-box">
 <strong>XSCENSION</strong> blends 1990s punk and early-2000s alt-rock hardware with small-batch leather goods and local pop-up drops.
@@ -619,11 +781,11 @@ Vendor Info
 XSCENSION &middot; EGO DEATH &middot; DROP 01
 </footer>
 
-<!-- Non-blocking toast notification for cart additions -->
+<!-- Toast notification for cart additions -->
 <div id="cart-toast" class="cart-toast" role="status" aria-live="polite"></div>
 
 <script>
-// In-memory cart state for lookbook items
+// Cart state and toast notification
 const cart = [];
 let toastTimer = null;
 
@@ -655,7 +817,7 @@ console.error("Failed to add item to cart:", err);
 }
 
 (() => {
-// Single target date constant for May 15, 2027 (EDT)
+// Target date for Drop 01 countdown (May 15, 2027 EDT)
 const TARGET_DATE = "2027-05-15T00:00:00-04:00";
 
 const labelEl = document.getElementById("launch-date-label");
@@ -700,17 +862,16 @@ console.error("Countdown initialization failed:", err);
 
 // Live Events tabbed navigation
 try {
-const tabs = document.querySelectorAll("[data-event-tab]");
-const panels = document.querySelectorAll("[data-event-panel]");
+const tabs = Array.from(document.querySelectorAll("[data-event-tab]"));
+const panels = Array.from(document.querySelectorAll("[data-event-panel]"));
+
+const activateTab = (targetTab) => {
+const target = targetTab.getAttribute("data-event-tab");
 
 tabs.forEach((tab) => {
-tab.addEventListener("click", () => {
-const target = tab.getAttribute("data-event-tab");
-
-tabs.forEach((t) => {
-const active = t === tab;
-t.classList.toggle("is-active", active);
-t.setAttribute("aria-selected", String(active));
+const active = tab === targetTab;
+tab.classList.toggle("is-active", active);
+tab.setAttribute("aria-selected", String(active));
 });
 
 panels.forEach((panel) => {
@@ -718,6 +879,18 @@ const active = panel.getAttribute("data-event-panel") === target;
 panel.classList.toggle("is-active", active);
 panel.hidden = !active;
 });
+};
+
+tabs.forEach((tab, index) => {
+tab.addEventListener("click", () => activateTab(tab));
+tab.addEventListener("keydown", (event) => {
+if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+event.preventDefault();
+const delta = event.key === "ArrowRight" ? 1 : -1;
+const nextTab = tabs[(index + delta + tabs.length) % tabs.length];
+nextTab.focus();
+activateTab(nextTab);
+}
 });
 });
 } catch (err) {
