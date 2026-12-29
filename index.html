@@ -1,526 +1,419 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>XSCENSION | Built From Rebellion</title>
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XSCENSION — EGO DEATH | Drop 01</title>
 <style>
-
-:root {
-
-  --black: #090909;
-
-  --red: #ed6656;
-
-  --cream: #e8e5d9;
-
-}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Permanent+Marker&display=swap');
 
 * {
-
-  box-sizing: border-box;
-
-  margin: 0;
-
-  padding: 0;
-
+box-sizing: border-box;
+margin: 0;
+padding: 0;
 }
 
 body {
-
-  background: var(--black);
-
-  color: var(--cream);
-
-  font-family: Georgia, serif;
-
-  overflow-x: hidden;
-
+background-color: #080808;
+color: #f0f0f0;
+font-family: 'Playfair Display', Georgia, serif;
+min-height: 100vh;
+overflow-x: hidden;
+/* Diagonal dark stripe base */
+background-image: repeating-linear-gradient(
+-45deg,
+rgba(255, 255, 255, 0.03) 0px,
+rgba(255, 255, 255, 0.03) 1px,
+transparent 1px,
+transparent 10px
+);
+position: relative;
 }
 
-header {
-
-  padding: 22px 15px;
-
-  background: #080808;
-
-  border-bottom: 1px solid #333;
-
+/* Fixed/absolute layer for punk rock SVG scribbles */
+.punk-bg-layer {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 0;
+opacity: 0.45;
 }
 
-nav {
-
-  display: flex;
-
-  justify-content: center;
-
-  flex-wrap: wrap;
-
-  gap: 28px;
-
+.page-wrapper {
+position: relative;
+z-index: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
 }
 
-nav a {
-
-  color: #ddd;
-
-  text-decoration: none;
-
-  font-size: 12px;
-
-  letter-spacing: 3px;
-
+/* Top Tagline */
+.top-bar {
+width: 100%;
+padding: 20px 16px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+font-family: 'Cinzel', serif;
+font-size: 0.85rem;
+letter-spacing: 0.28em;
+color: #d8d8d8;
+text-transform: uppercase;
+position: relative;
 }
 
-nav a:hover {
-
-  color: var(--red);
-
+/* Horizontal barbed wire divider */
+.barbed-wire-divider {
+width: 100%;
+height: 28px;
+overflow: hidden;
+opacity: 0.6;
+margin: -10px 0;
+pointer-events: none;
 }
 
-/* XSCENSION LOGO */
-
-.logo-hero {
-
-  min-height: 300px;
-
-  background-color: #080808;
-
-  background-image:
-
-    url("xscension-logo-banner.jpg");
-
-  background-repeat: no-repeat;
-
-  background-position: center;
-
-  background-size: min(94%, 850px) auto;
-
-  border-bottom: 1px solid #333;
-
+/* Section Containers */
+section {
+width: 100%;
+max-width: 780px;
+padding: 72px 24px;
+position: relative;
 }
 
-/* COUNTDOWN */
-
-.countdown-section {
-
-  text-align: center;
-
-  padding: 65px 15px;
-
-  background-color: #101010;
-
-  background-image:
-
-    repeating-linear-gradient(
-
-      110deg,
-
-      transparent 0,
-
-      transparent 7px,
-
-      rgba(220,220,220,.10) 8px,
-
-      transparent 9px
-
-    );
-
-  border-bottom: 1px solid rgba(205,220,205,.55);
-
+.section-divider {
+width: 100%;
+height: 1px;
+background: rgba(255, 255, 255, 0.14);
 }
 
+/* Typography */
 .eyebrow {
-
-  color: var(--red);
-
-  font-size: 15px;
-
-  font-weight: bold;
-
-  letter-spacing: 6px;
-
-  margin-bottom: 30px;
-
+font-family: 'Cinzel', serif;
+font-size: 0.9rem;
+letter-spacing: 0.35em;
+color: #b82025;
+margin-bottom: 18px;
+font-weight: 700;
+text-transform: uppercase;
 }
 
-.countdown {
-
-  display: flex;
-
-  justify-content: center;
-
-  flex-wrap: wrap;
-
-  gap: 16px;
-
+h1.hero-title {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: clamp(2.8rem, 9vw, 4.8rem);
+font-weight: 800;
+letter-spacing: 0.08em;
+color: #f4f4f4;
+text-shadow: 3px 3px 0px #8f1419, 0 0 18px rgba(143, 20, 25, 0.35);
+line-height: 1.05;
+margin-bottom: 18px;
 }
 
-.time-box {
-
-  width: 140px;
-
-  min-height: 136px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  align-items: center;
-
-  border: 1px solid rgba(205,220,205,.7);
-
-  transform: rotate(-3deg);
-
-  background: rgba(0,0,0,.12);
-
+.drop-label {
+font-family: 'Cinzel', serif;
+font-size: 1rem;
+letter-spacing: 0.35em;
+color: #cfcfcf;
+margin-bottom: 52px;
+text-transform: uppercase;
 }
 
-.time-box:nth-child(even) {
-
-  transform: rotate(-1deg);
-
+.countdown-heading {
+font-family: 'Cinzel', serif;
+font-size: 0.9rem;
+letter-spacing: 0.32em;
+color: #b82025;
+font-weight: 700;
+margin-bottom: 24px;
+text-transform: uppercase;
 }
 
-.time-box strong {
-
-  font-size: 45px;
-
-  color: #f1eee6;
-
+/* Countdown Grid */
+.countdown-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 12px;
+max-width: 520px;
+margin: 0 auto 32px;
 }
 
-.time-box span {
+.countdown-box {
+background: rgba(12, 12, 12, 0.78);
+border: 1px solid rgba(255, 255, 255, 0.2);
+padding: 20px 8px;
+backdrop-filter: blur(2px);
+}
 
-  margin-top: 14px;
+.countdown-value {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: clamp(1.8rem, 5vw, 2.5rem);
+font-weight: 700;
+color: #f2f2f2;
+line-height: 1;
+margin-bottom: 8px;
+}
 
-  color: var(--red);
-
-  font-size: 11px;
-
-  font-weight: bold;
-
-  letter-spacing: 4px;
-
+.countdown-unit {
+font-family: 'Cinzel', serif;
+font-size: 0.65rem;
+letter-spacing: 0.22em;
+color: #b82025;
+text-transform: uppercase;
 }
 
 .launch-date {
-
-  margin-top: 28px;
-
-  color: #d7e0d5;
-
-  font-size: 13px;
-
-  font-weight: bold;
-
-  letter-spacing: 4px;
-
+font-family: 'Cinzel', serif;
+font-size: 0.85rem;
+letter-spacing: 0.24em;
+color: #c7c7c7;
+text-transform: uppercase;
+margin-top: 10px;
 }
 
-/* WELCOME SECTION */
-
-.welcome-section {
-
-  text-align: center;
-
-  padding: 90px 20px;
-
-  background: #0b0b0b;
-
-  border-bottom: 1px solid rgba(205,220,205,.55);
-
+/* Welcome Section */
+.welcome-title {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: clamp(2.1rem, 6.5vw, 3.2rem);
+font-weight: 800;
+letter-spacing: 0.12em;
+color: #b82025;
+line-height: 1.15;
+margin-bottom: 30px;
+text-transform: uppercase;
 }
 
-.welcome-section h1 {
-
-  color: var(--red);
-
-  font-size: clamp(27px, 5vw, 48px);
-
-  letter-spacing: 5px;
-
-  margin-bottom: 28px;
-
+.manifesto p {
+font-family: 'Cinzel', serif;
+font-size: 0.9rem;
+letter-spacing: 0.22em;
+line-height: 2.2;
+color: #d8d8d8;
+text-transform: uppercase;
 }
 
-.brand-lines {
-
-  color: #e8e5dc;
-
-  font-size: 16px;
-
-  font-weight: bold;
-
-  line-height: 2.5;
-
-  letter-spacing: 2px;
-
+/* Individual Graffiti Scribble Elements */
+.scribble-text {
+position: absolute;
+font-family: 'Permanent Marker', cursive;
+color: rgba(215, 215, 215, 0.32);
+pointer-events: none;
+user-select: none;
+letter-spacing: 0.08em;
+z-index: -1;
 }
 
-.statement {
-
-  margin-top: 44px;
-
-  font-size: 16px;
-
-  font-weight: bold;
-
-  letter-spacing: 2px;
-
-  line-height: 1.8;
-
+.scribble-chaos {
+top: 155px;
+left: 6%;
+font-size: clamp(1.3rem, 4vw, 2rem);
+transform: rotate(-16deg);
 }
 
-footer {
-
-  padding: 35px 15px;
-
-  text-align: center;
-
-  color: #c4c0b6;
-
-  font-size: 12px;
-
-  letter-spacing: 5px;
-
+.scribble-rebel {
+bottom: 65px;
+right: 8%;
+font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+transform: rotate(-12deg);
 }
 
-@media(max-width:600px) {
-
-  nav {
-
-    gap: 15px;
-
-  }
-
-  nav a {
-
-    font-size: 10px;
-
-    letter-spacing: 2px;
-
-  }
-
-  .logo-hero {
-
-    min-height: 190px;
-
-    background-size: 105% auto;
-
-  }
-
-  .countdown {
-
-    gap: 12px;
-
-  }
-
-  .time-box {
-
-    width: calc(50% - 12px);
-
-    max-width: 145px;
-
-    min-height: 112px;
-
-  }
-
-  .time-box strong {
-
-    font-size: 36px;
-
-  }
-
-  .brand-lines,
-
-  .statement {
-
-    font-size: 13px;
-
-    letter-spacing: 1px;
-
-  }
-
+.scribble-13 {
+top: 38px;
+right: 6%;
+font-size: clamp(1.4rem, 4vw, 2rem);
+transform: rotate(10deg);
 }
 
+@media (max-width: 480px) {
+.countdown-grid {
+gap: 8px;
+}
+.countdown-box {
+padding: 16px 4px;
+}
+section {
+padding: 56px 18px;
+}
+}
 </style>
-
 </head>
-
 <body>
 
-<header>
+<!-- Background Punk Rock Scribbles Layer (Inline SVG) -->
+<svg class="punk-bg-layer" viewBox="0 0 800 1600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#d8d8d8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Distressed edge scratch lines -->
+<path d="M12,0 L28,220 L10,480 L30,760 L8,1120 L24,1600" stroke-width="1.2" opacity="0.5"/>
+<path d="M788,0 L772,310 L792,690 L770,1040 L788,1600" stroke-width="1.2" opacity="0.5"/>
+<path d="M40,110 L180,260 M160,130 L320,90 M620,140 L760,290" stroke-width="1" opacity="0.35"/>
 
-<nav>
+<!-- Top Left Crossed Bones -->
+<g transform="translate(55, 70) rotate(-18)" stroke-width="2.2">
+<path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z"/>
+<path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z"/>
+</g>
 
-  <a href="#shop">[ SHOP ]</a>
+<!-- Top Right Messy X -->
+<g transform="translate(720, 85) rotate(12)" stroke-width="3">
+<path d="M-22,-24 L24,22 M-18,-22 L20,25"/>
+<path d="M22,-24 L-24,22 M19,-20 L-21,24"/>
+</g>
 
-  <a href="#lookbook">[ LOOKBOOK ]</a>
+<!-- Skull (Upper Right) -->
+<g transform="translate(730, 340) rotate(8)" stroke-width="2.2">
+<path d="M-26,0 C-28,-32 28,-32 26,0 C25,14 14,18 14,28 L-14,28 C-14,18 -25,14 -26,0 Z"/>
+<ellipse cx="-10" cy="0" rx="6" ry="7" fill="#d8d8d8" fill-opacity="0.25"/>
+<ellipse cx="10" cy="0" rx="6" ry="7" fill="#d8d8d8" fill-opacity="0.25"/>
+<path d="M0,10 L-4,16 L4,16 Z"/>
+<path d="M-8,28 L-8,20 M0,28 L0,20 M8,28 L8,20"/>
+</g>
 
-  <a href="#archive">[ ARCHIVE ]</a>
+<!-- Jagged Zine Star (Mid Left) -->
+<g transform="translate(48, 430) rotate(-14)" stroke-width="2">
+<path d="M0,-28 L8,-8 L30,-10 L12,4 L20,26 L0,12 L-22,28 L-12,4 L-30,-8 L-8,-8 Z"/>
+</g>
 
-  <a href="#cart">[ CART (0) ]</a>
+<!-- Lightning Bolt (Mid Right) -->
+<g transform="translate(650, 520) rotate(15)" stroke-width="2.5">
+<path d="M10,-32 L-18,4 L2,4 L-12,36 L22,-4 L0,-4 Z"/>
+</g>
 
-  <a href="#contact">[ CONTACT ]</a>
+<!-- Asterisk / Punk Cross (Mid Left & Right) -->
+<g transform="translate(60, 620)" stroke-width="2.8">
+<path d="M-24,-28 L24,28 M24,-28 L-24,28 M-18,-26 L20,26"/>
+</g>
+<g transform="translate(740, 580)" stroke-width="2.5">
+<path d="M0,-26 L0,26 M-24,0 L24,0 M-18,-18 L18,18 M18,-18 L-18,18"/>
+</g>
 
-</nav>
+<!-- Lower Left Crossed Bones -->
+<g transform="translate(95, 1140) rotate(14)" stroke-width="2.2">
+<path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z"/>
+<path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z"/>
+</g>
 
-</header>
+<!-- Lower Left Punk X -->
+<g transform="translate(210, 1170) rotate(-18)" stroke-width="2.8">
+<path d="M-18,-22 L20,20 M20,-22 L-18,20"/>
+</g>
 
-<!-- LOGO BACKGROUND -->
+<!-- Bottom Right Burst Star -->
+<g transform="translate(715, 1410) rotate(22)" stroke-width="2.2">
+<path d="M0,-36 L10,-12 L34,-18 L16,2 L36,20 L10,16 L2,38 L-10,14 L-36,20 L-16,-2 L-34,-20 L-10,-12 Z"/>
+</g>
 
-<section class="logo-hero"></section>
+<!-- Random Chaotic Marker Scratches -->
+<path d="M30,900 L90,980 M45,890 L105,970 M60,885 L120,965 M25,920 L85,995" stroke-width="1.5" opacity="0.6"/>
+<path d="M680,1110 L750,1080 M690,1125 L765,1095" stroke-width="1.6" opacity="0.6"/>
+<path d="M55,1480 L72,1520 M40,1500 L88,1500 M48,1485 L80,1515 M80,1485 L48,1515" stroke-width="2" opacity="0.65"/>
+</g>
+</svg>
 
-<main>
+<div class="page-wrapper">
+<!-- Top Tagline -->
+<div class="top-bar">Rebellion Has No Limits</div>
 
-<!-- ORIGINAL COUNTDOWN -->
+<!-- Barbed Wire Divider -->
+<svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#d0d0d0" fill="none" stroke-width="1.5">
+<path d="M0,14 Q150,10 300,14 T600,14 T900,14 T1200,14"/>
+<!-- Barbs -->
+<path d="M90,4 L102,24 M102,4 L90,24 M96,14 L96,26"/>
+<path d="M240,4 L252,24 M252,4 L240,24"/>
+<path d="M460,4 L472,24 M472,4 L460,24"/>
+<path d="M740,4 L752,24 M752,4 L740,24"/>
+<path d="M980,4 L992,24 M992,4 L980,24"/>
+<path d="M1110,4 L1122,24 M1122,4 L1110,24"/>
+</g>
+</svg>
 
-<section class="countdown-section" id="shop">
+<!-- Hero & Countdown Section -->
+<section>
+<span class="scribble-text scribble-chaos">CHAOS</span>
 
-  <p class="eyebrow">THE COUNTDOWN BEGINS</p>
+<div class="eyebrow">The First Collection</div>
+<h1 class="hero-title">EGO DEATH</h1>
+<div class="drop-label">Drop 01</div>
 
-  <div class="countdown" id="countdown">
+<div class="countdown-heading">The Countdown Begins</div>
 
-    <div class="time-box">
+<div class="countdown-grid">
+<div class="countdown-box">
+<div class="countdown-value" id="days">00</div>
+<div class="countdown-unit">Days</div>
+</div>
+<div class="countdown-box">
+<div class="countdown-value" id="hours">00</div>
+<div class="countdown-unit">Hours</div>
+</div>
+<div class="countdown-box">
+<div class="countdown-value" id="minutes">00</div>
+<div class="countdown-unit">Minutes</div>
+</div>
+<div class="countdown-box">
+<div class="countdown-value" id="seconds">00</div>
+<div class="countdown-unit">Seconds</div>
+</div>
+</div>
 
-      <strong id="days">---</strong>
+<div class="launch-date">April 25, 2027 &middot; Be Ready</div>
 
-      <span>DAYS</span>
-
-    </div>
-
-    <div class="time-box">
-
-      <strong id="hours">--</strong>
-
-      <span>HOURS</span>
-
-    </div>
-
-    <div class="time-box">
-
-      <strong id="minutes">--</strong>
-
-      <span>MINUTES</span>
-
-    </div>
-
-    <div class="time-box">
-
-      <strong id="seconds">--</strong>
-
-      <span>SECONDS</span>
-
-    </div>
-
-  </div>
-
-  <p class="launch-date">
-
-    APRIL 25, 2027 · BE READY
-
-  </p>
-
-  <p id="launch-message" class="launch-date" hidden>
-
-    EGO DEATH HAS ARRIVED.
-
-  </p>
-
+<span class="scribble-text scribble-rebel">REBEL</span>
 </section>
 
-<!-- ORIGINAL WELCOME SECTION -->
+<!-- Barbed Wire Divider -->
+<svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#d0d0d0" fill="none" stroke-width="1.5">
+<path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14"/>
+<path d="M130,4 L142,24 M142,4 L130,24"/>
+<path d="M360,4 L372,24 M372,4 L360,24"/>
+<path d="M620,4 L632,24 M632,4 L620,24"/>
+<path d="M880,4 L892,24 M892,4 L880,24"/>
+<path d="M1060,4 L1072,24 M1072,4 L1060,24"/>
+</g>
+</svg>
 
-<section class="welcome-section" id="lookbook">
+<!-- Welcome Section -->
+<section>
+<span class="scribble-text scribble-13">13</span>
 
-  <h1>WELCOME TO XSCENSION</h1>
-
-  <p class="brand-lines">
-
-    BUILT FROM REBELLION.<br>
-
-    CREATED WITHOUT LIMITS.<br>
-
-    NEVER FOLLOW THE ORDINARY.
-
-  </p>
-
-  <p class="statement">
-
-    THIS IS MORE THAN CLOTHING. THIS IS A STATEMENT.
-
-  </p>
-
+<h2 class="welcome-title">Welcome to<br>XSCENSION</h2>
+<div class="manifesto">
+<p>Built from rebellion.</p>
+<p>Created without limits.</p>
+<p>Never ordinary.</p>
+</div>
 </section>
+</div>
 
-</main>
-
-<footer id="contact">
-
-  XSCENSION LLC © 2026
-
-</footer>
-
+<!-- Live Countdown Script -->
 <script>
-
-const launchDate =
-
-  new Date(2027, 3, 25, 0, 0, 0).getTime();
+const targetDate = new Date("April 25, 2027 00:00:00").getTime();
 
 function updateCountdown() {
+const now = new Date().getTime();
+const distance = targetDate - now;
 
-  const remaining = launchDate - Date.now();
+if (distance <= 0) {
+document.getElementById("days").textContent = "00";
+document.getElementById("hours").textContent = "00";
+document.getElementById("minutes").textContent = "00";
+document.getElementById("seconds").textContent = "00";
+return;
+}
 
-  if (remaining <= 0) {
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    document.getElementById("countdown").hidden = true;
-
-    document.getElementById("launch-message").hidden = false;
-
-    return;
-
-  }
-
-  const day = 86400000;
-
-  const hour = 3600000;
-
-  const minute = 60000;
-
-  document.getElementById("days").textContent =
-
-    Math.floor(remaining / day);
-
-  document.getElementById("hours").textContent =
-
-    String(Math.floor((remaining % day) / hour)).padStart(2,"0");
-
-  document.getElementById("minutes").textContent =
-
-    String(Math.floor((remaining % hour) / minute)).padStart(2,"0");
-
-  document.getElementById("seconds").textContent =
-
-    String(Math.floor((remaining % minute) / 1000)).padStart(2,"0");
-
+document.getElementById("days").textContent = String(days).padStart(2, "0");
+document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
-
 </script>
-
 </body>
-
 </html>
-
