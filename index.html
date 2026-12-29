@@ -1,8 +1,6 @@
-(no subject)
-Inbox
 
 Jamesha Newton <jameshanewton7@gmail.com>
-11:27 PM (4 minutes ago)
+12:25 AM (1 minute ago)
 to me
 
 <!DOCTYPE html>
@@ -10,9 +8,10 @@ to me
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>XSCENSION — EGO DEATH | Drop 01</title>
+<title>XSCENSION - EGO DEATH | Drop 01</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:wght@400;600;700&display=swap');
 
 * {
 box-sizing: border-box;
@@ -35,12 +34,62 @@ background-image: repeating-linear-gradient(
 rgba(255, 255, 255, 0.03) 0px,
 rgba(255, 255, 255, 0.03) 1px,
 transparent 1px,
-transparent 10px
+transparent 12px
 );
-position: relative;
 }
 
-/* Fixed punk rock SVG scribbles layer */
+/* Sticky Top Navigation */
+.site-nav {
+position: sticky;
+top: 0;
+z-index: 20;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+padding: 14px 20px;
+background: rgba(8, 8, 8, 0.92);
+border-bottom: 1px solid rgba(240, 240, 240, 0.14);
+backdrop-filter: blur(8px);
+}
+
+.brand-mark {
+font-family: 'Cinzel', Georgia, serif;
+font-weight: 900;
+letter-spacing: 0.18em;
+color: #f0f0f0;
+text-decoration: none;
+font-size: 0.95rem;
+}
+
+.nav-links {
+display: flex;
+flex-wrap: wrap;
+gap: 16px;
+align-items: center;
+font-size: 0.78rem;
+letter-spacing: 0.14em;
+}
+
+.nav-links a {
+color: #f0f0f0;
+text-decoration: none;
+transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+color: #e11d48;
+}
+
+.cart-pill {
+border: 1px solid #e11d48;
+padding: 4px 8px;
+font-weight: 700;
+border-radius: 4px;
+}
+
+/* Inline SVG Punk Scribbles Background */
 .punk-bg-layer {
 position: fixed;
 inset: 0;
@@ -48,694 +97,394 @@ width: 100%;
 height: 100%;
 pointer-events: none;
 z-index: 0;
-opacity: 0.42;
+opacity: 0.45;
 }
 
-.page-wrapper {
+section,
+.barbed-wire-divider {
 position: relative;
 z-index: 1;
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
 }
 
-/* Sticky Top Navigation */
-.top-bar {
-position: sticky;
-top: 0;
-z-index: 100;
-width: 100%;
-padding: 16px 24px;
-background: rgba(8, 8, 8, 0.92);
-backdrop-filter: blur(8px);
-border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 16px;
-}
-
-.nav-brand {
-font-family: 'Cinzel', serif;
-font-size: 0.85rem;
-letter-spacing: 0.28em;
-color: #f0f0f0;
-text-transform: uppercase;
-text-decoration: none;
-font-weight: 700;
-}
-
-.nav-links {
-display: flex;
-align-items: center;
-gap: 24px;
-}
-
-.nav-links a,
-.cart-trigger {
-font-family: 'Cinzel', serif;
-font-size: 0.78rem;
-letter-spacing: 0.22em;
-color: #d8d8d8;
-text-decoration: none;
-text-transform: uppercase;
-background: none;
-border: none;
-cursor: pointer;
-transition: color 0.2s ease;
-}
-
-.nav-links a:hover,
-.cart-trigger:hover {
-color: #b82025;
-}
-
-.cart-trigger {
-display: inline-flex;
-align-items: center;
-gap: 6px;
-border: 1px solid rgba(255, 255, 255, 0.25);
-padding: 6px 14px;
-}
-
-.cart-count {
-background: #b82025;
-color: #fff;
-font-size: 0.7rem;
-font-weight: 700;
-padding: 2px 6px;
-border-radius: 2px;
-font-family: Arial, sans-serif;
-}
-
-/* Horizontal barbed wire divider */
-.barbed-wire-divider {
-width: 100%;
-height: 28px;
-overflow: hidden;
-opacity: 0.6;
-margin: -8px 0;
-pointer-events: none;
-}
-
-/* Section Containers */
 section {
-width: 100%;
+padding: 48px 18px;
 max-width: 960px;
-padding: 72px 24px;
-position: relative;
+margin: 0 auto;
 }
 
-.tagline-sub {
-font-family: 'Cinzel', serif;
+/* Hero */
+.hero {
+text-align: center;
+padding-top: 28px;
+padding-bottom: 20px;
+}
+
+.rebellion-line {
+letter-spacing: 0.28em;
 font-size: 0.78rem;
-letter-spacing: 0.32em;
-color: #c7c7c7;
-text-transform: uppercase;
-margin-bottom: 24px;
-}
-
-.eyebrow {
-font-family: 'Cinzel', serif;
-font-size: 0.9rem;
-letter-spacing: 0.35em;
-color: #b82025;
-margin-bottom: 18px;
-font-weight: 700;
-text-transform: uppercase;
-}
-
-h1.hero-title {
-font-family: 'Playfair Display', Georgia, serif;
-font-size: clamp(2.8rem, 9vw, 4.8rem);
-font-weight: 800;
-letter-spacing: 0.08em;
 color: #f4f4f4;
-text-shadow: 3px 3px 0px #8f1419, 0 0 18px rgba(143, 20, 25, 0.35);
-line-height: 1.05;
-margin-bottom: 18px;
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+
+.kicker {
+letter-spacing: 0.26em;
+font-size: 0.78rem;
+color: #e84a27;
+opacity: 0.98;
+margin-bottom: 10px;
+text-transform: uppercase;
+font-weight: 600;
+}
+
+.hero-title {
+font-family: 'Cinzel', Georgia, serif;
+font-size: clamp(2.6rem, 7.6vw, 4.9rem);
+font-weight: 900;
+letter-spacing: 0.1em;
+color: #ffffff;
+line-height: 1.04;
+text-shadow:
+0 3px 0 #e84a27,
+0 0 18px rgba(232, 74, 39, 0.35);
 }
 
 .drop-label {
-font-family: 'Cinzel', serif;
-font-size: 1rem;
-letter-spacing: 0.35em;
-color: #cfcfcf;
-margin-bottom: 52px;
-text-transform: uppercase;
+margin-top: 14px;
+letter-spacing: 0.34em;
+font-size: 0.88rem;
+color: #f4f4f4;
+opacity: 0.95;
+}
+
+.scribble-text {
+display: inline-block;
+font-family: 'Cinzel', Georgia, serif;
+font-size: 0.82rem;
+letter-spacing: 0.22em;
+color: #e5e5e5;
+opacity: 0.88;
+}
+
+.scribble-chaos {
+position: relative;
+top: 108px;
+left: 2%;
+transform: rotate(-16deg);
+}
+
+.scribble-rebel {
+display: block;
+text-align: right;
+margin-top: 14px;
+transform: rotate(-8deg);
+}
+
+/* Countdown Section */
+#countdown {
+padding-top: 14px;
+padding-bottom: 36px;
 }
 
 .countdown-heading {
-font-family: 'Cinzel', serif;
-font-size: 0.9rem;
-letter-spacing: 0.32em;
-color: #b82025;
-font-weight: 700;
-margin-bottom: 24px;
+text-align: center;
+letter-spacing: 0.26em;
+font-size: 0.82rem;
+color: #e84a27;
+font-weight: 600;
+margin-bottom: 18px;
 text-transform: uppercase;
 }
 
-/* Countdown Grid */
 .countdown-grid {
 display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 12px;
-max-width: 520px;
-margin: 0 auto 32px;
+grid-template-columns: repeat(4, minmax(68px, 1fr));
+gap: 10px;
+max-width: 560px;
+margin: 0 auto;
 }
 
 .countdown-box {
-background: rgba(12, 12, 12, 0.78);
-border: 1px solid rgba(255, 255, 255, 0.2);
-padding: 20px 8px;
-backdrop-filter: blur(2px);
+padding: 16px 4px;
+border: 1px solid rgba(240, 240, 240, 0.28);
+background: rgba(16, 16, 16, 0.82);
+text-align: center;
+border-radius: 6px;
 }
 
 .countdown-value {
-font-family: 'Playfair Display', Georgia, serif;
-font-size: clamp(1.8rem, 5vw, 2.5rem);
-font-weight: 700;
-color: #f2f2f2;
-line-height: 1;
-margin-bottom: 8px;
+font-family: 'Cinzel', Georgia, serif;
+font-size: clamp(1.5rem, 4vw, 2.3rem);
+font-weight: 900;
+color: #ffffff;
 }
 
 .countdown-unit {
-font-family: 'Cinzel', serif;
-font-size: 0.65rem;
-letter-spacing: 0.22em;
-color: #b82025;
+margin-top: 4px;
+font-size: 0.7rem;
+letter-spacing: 0.18em;
+color: #e84a27;
 text-transform: uppercase;
 }
 
 .launch-date {
-font-family: 'Cinzel', serif;
-font-size: 0.85rem;
-letter-spacing: 0.24em;
-color: #c7c7c7;
-text-transform: uppercase;
-margin-top: 10px;
+text-align: center;
+margin-top: 16px;
+letter-spacing: 0.2em;
+font-size: 0.82rem;
 }
 
-/* Welcome Section */
-.welcome-title {
-font-family: 'Playfair Display', Georgia, serif;
-font-size: clamp(2.1rem, 6.5vw, 3.2rem);
-font-weight: 800;
-letter-spacing: 0.12em;
-color: #b82025;
-line-height: 1.15;
-margin-bottom: 30px;
-text-transform: uppercase;
+/* Barbed Wire Divider */
+.barbed-wire-divider {
+display: block;
+width: 100%;
+height: 28px;
+margin: 12px 0;
 }
 
-.manifesto p {
-font-family: 'Cinzel', serif;
-font-size: 0.9rem;
-letter-spacing: 0.22em;
-line-height: 2.2;
-color: #d8d8d8;
-text-transform: uppercase;
+/* Lookbook */
+.section-head {
+text-align: center;
+margin-bottom: 28px;
 }
 
-/* Lookbook Grid */
-.lookbook-grid {
+.section-title {
+font-family: 'Cinzel', Georgia, serif;
+font-size: clamp(1.6rem, 4vw, 2.4rem);
+letter-spacing: 0.16em;
+color: #e11d48;
+margin-top: 6px;
+}
+
+.product-grid {
 display: grid;
 grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-gap: 24px;
-margin-top: 36px;
-text-align: left;
+gap: 18px;
 }
 
 .product-card {
-background: rgba(14, 14, 14, 0.85);
-border: 1px solid rgba(255, 255, 255, 0.18);
-display: flex;
-flex-direction: column;
-transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.product-card:hover {
-border-color: #b82025;
-transform: translateY(-2px);
+border: 1px solid rgba(240, 240, 240, 0.2);
+background: rgba(15, 15, 15, 0.88);
+padding: 16px;
+border-radius: 8px;
 }
 
 .product-img-placeholder {
-width: 100%;
-aspect-ratio: 4 / 5;
-background: linear-gradient(145deg, #161616, #0a0a0a);
-border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+height: 190px;
+border: 1px dashed rgba(240, 240, 240, 0.3);
+border-radius: 6px;
 display: flex;
 flex-direction: column;
 align-items: center;
 justify-content: center;
-padding: 20px;
-text-align: center;
-color: rgba(255, 255, 255, 0.35);
-font-family: 'Cinzel', serif;
-font-size: 0.78rem;
-letter-spacing: 0.2em;
-text-transform: uppercase;
-}
-
-.product-img-placeholder span {
-font-family: 'Permanent Marker', cursive;
-font-size: 1.4rem;
-color: rgba(184, 32, 37, 0.7);
-margin-bottom: 8px;
+gap: 6px;
+margin-bottom: 14px;
+font-size: 0.85rem;
+opacity: 0.85;
 }
 
 .product-img {
 width: 100%;
-aspect-ratio: 4 / 5;
+height: 190px;
 object-fit: cover;
-border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+border-radius: 6px;
+margin-bottom: 14px;
 display: block;
 }
 
-.product-info {
-padding: 20px;
-display: flex;
-flex-direction: column;
-gap: 10px;
-flex: 1;
-}
-
 .product-name {
-font-family: 'Cinzel', serif;
-font-size: 0.95rem;
-letter-spacing: 0.16em;
-color: #f2f2f2;
-text-transform: uppercase;
+font-family: 'Cinzel', Georgia, serif;
+font-size: 1.05rem;
+margin-bottom: 6px;
 }
 
 .product-desc {
-font-family: Georgia, serif;
-font-size: 0.85rem;
-color: #a8a8a8;
-line-height: 1.5;
+font-size: 0.88rem;
+opacity: 0.82;
+margin-bottom: 10px;
 }
 
 .product-price {
-font-family: 'Cinzel', serif;
-font-size: 1rem;
-color: #b82025;
 font-weight: 700;
-letter-spacing: 0.1em;
+margin-bottom: 12px;
 }
 
 .product-actions {
 display: flex;
 gap: 8px;
-margin-top: auto;
-padding-top: 8px;
 }
 
 .size-select {
-background: #0d0d0d;
+background: #080808;
 color: #f0f0f0;
-border: 1px solid rgba(255, 255, 255, 0.25);
-padding: 10px 8px;
-font-family: 'Cinzel', serif;
-font-size: 0.75rem;
-letter-spacing: 0.1em;
-cursor: pointer;
+border: 1px solid rgba(240, 240, 240, 0.35);
+border-radius: 6px;
+padding: 8px 10px;
 }
 
 .btn-primary {
 flex: 1;
-background: #b82025;
-color: #fff;
-border: 1px solid #b82025;
-padding: 10px 14px;
-font-family: 'Cinzel', serif;
-font-size: 0.75rem;
-letter-spacing: 0.2em;
+background: #e11d48;
+color: #ffffff;
+border: none;
+border-radius: 6px;
+padding: 9px 12px;
+letter-spacing: 0.12em;
 text-transform: uppercase;
+font-size: 0.75rem;
 cursor: pointer;
-transition: background 0.2s ease;
+transition: opacity 0.2s ease;
 }
 
 .btn-primary:hover {
-background: #8f1419;
+opacity: 0.9;
 }
 
-/* Individual Graffiti Scribble Elements */
-.scribble-text {
-position: absolute;
-font-family: 'Permanent Marker', cursive;
-color: rgba(215, 215, 215, 0.3);
-pointer-events: none;
-user-select: none;
-letter-spacing: 0.08em;
-z-index: -1;
-}
-
-.scribble-chaos {
-top: 108px;
-left: 2%;
-font-size: clamp(1.2rem, 3vw, 1.8rem);
-transform: rotate(-16deg);
-}
-
-.scribble-rebel {
-bottom: 42px;
-right: 4%;
-font-size: clamp(1.1rem, 3vw, 1.65rem);
-transform: rotate(-12deg);
-}
-
-.scribble-13 {
-top: 34px;
-right: 5%;
-font-size: clamp(1.3rem, 3.5vw, 1.9rem);
-transform: rotate(10deg);
-}
-
-/* Slide-out Cart Drawer */
-.cart-overlay {
-position: fixed;
-inset: 0;
-background: rgba(0, 0, 0, 0.72);
-z-index: 200;
-opacity: 0;
-pointer-events: none;
-transition: opacity 0.25s ease;
-}
-
-.cart-overlay.open {
-opacity: 1;
-pointer-events: auto;
-}
-
-.cart-drawer {
-position: fixed;
-top: 0;
-right: 0;
-width: 100%;
-max-width: 400px;
-height: 100%;
-background: #0d0d0d;
-border-left: 1px solid rgba(255, 255, 255, 0.18);
-z-index: 210;
-transform: translateX(100%);
-transition: transform 0.3s ease;
-display: flex;
-flex-direction: column;
-}
-
-.cart-drawer.open {
-transform: translateX(0);
-}
-
-.cart-header {
-padding: 20px 24px;
-border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-
-.cart-header h3 {
-font-family: 'Cinzel', serif;
-font-size: 1rem;
-letter-spacing: 0.24em;
-text-transform: uppercase;
-color: #f4f4f4;
-}
-
-.close-btn {
-background: none;
-border: none;
-color: #d0d0d0;
-font-size: 1.5rem;
-cursor: pointer;
-}
-
-.cart-items {
-flex: 1;
-overflow-y: auto;
-padding: 20px 24px;
-display: flex;
-flex-direction: column;
-gap: 16px;
-}
-
-.cart-empty {
-text-align: center;
-color: #888;
-font-family: 'Cinzel', serif;
-font-size: 0.8rem;
-letter-spacing: 0.2em;
-margin-top: 40px;
-text-transform: uppercase;
-}
-
-.cart-item {
-border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-padding-bottom: 14px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 12px;
-text-align: left;
-}
-
-.cart-item-title {
-font-family: 'Cinzel', serif;
-font-size: 0.82rem;
-letter-spacing: 0.12em;
-color: #f0f0f0;
-}
-
-.cart-item-meta {
-font-size: 0.78rem;
-color: #9e9e9e;
-margin-top: 4px;
-}
-
-.qty-controls {
-display: flex;
-align-items: center;
-gap: 8px;
-}
-
-.qty-btn {
-background: #1a1a1a;
-color: #fff;
-border: 1px solid rgba(255, 255, 255, 0.2);
-width: 24px;
-height: 24px;
-cursor: pointer;
-}
-
-.cart-footer {
-padding: 20px 24px;
-border-top: 1px solid rgba(255, 255, 255, 0.14);
-display: flex;
-flex-direction: column;
-gap: 14px;
-}
-
-.subtotal-row {
-display: flex;
-justify-content: space-between;
-font-family: 'Cinzel', serif;
-font-size: 0.9rem;
+/* Live Events Tabs */
+.events-kicker {
 letter-spacing: 0.18em;
-text-transform: uppercase;
+font-size: 0.75rem;
+opacity: 0.75;
 }
 
-/* Checkout Modal */
-.modal-overlay {
-position: fixed;
-inset: 0;
-background: rgba(0, 0, 0, 0.82);
-z-index: 300;
-display: none;
-align-items: center;
-justify-content: center;
-padding: 20px;
-}
-
-.modal-overlay.open {
-display: flex;
-}
-
-.modal-box {
-background: #0d0d0d;
-border: 1px solid rgba(255, 255, 255, 0.25);
-width: 100%;
-max-width: 500px;
-max-height: 90vh;
-overflow-y: auto;
-padding: 28px 24px;
-text-align: left;
-}
-
-.modal-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 20px;
-border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-padding-bottom: 12px;
-}
-
-.modal-header h3 {
-font-family: 'Cinzel', serif;
-font-size: 1rem;
-letter-spacing: 0.24em;
-color: #b82025;
-text-transform: uppercase;
-}
-
-.form-group {
-margin-bottom: 14px;
-}
-
-.form-group label {
-display: block;
-font-family: 'Cinzel', serif;
-font-size: 0.7rem;
-letter-spacing: 0.18em;
-color: #cfcfcf;
-margin-bottom: 6px;
-text-transform: uppercase;
-}
-
-.form-group input {
-width: 100%;
-padding: 10px 12px;
-background: #141414;
-border: 1px solid rgba(255, 255, 255, 0.2);
-color: #f0f0f0;
-font-family: Georgia, serif;
-font-size: 0.9rem;
-}
-
-.form-row {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 12px;
-}
-
-.order-confirm {
-text-align: center;
-padding: 20px 0;
-}
-
-.order-confirm h4 {
-font-family: 'Cinzel', serif;
-color: #b82025;
-letter-spacing: 0.2em;
-font-size: 1.1rem;
-margin-bottom: 12px;
-text-transform: uppercase;
-}
-
-@media (max-width: 600px) {
-.nav-links {
-gap: 12px;
-}
-.nav-links a {
-font-size: 0.68rem;
+.events-title {
+font-family: 'Cinzel', Georgia, serif;
+margin: 6px 0 18px;
+font-size: 1.7rem;
 letter-spacing: 0.14em;
 }
-.countdown-grid {
+
+.events-tabs {
+display: flex;
+flex-wrap: wrap;
 gap: 8px;
+margin-bottom: 18px;
 }
-.countdown-box {
-padding: 16px 4px;
+
+.event-tab {
+background: transparent;
+color: #f0f0f0;
+border: 1px solid rgba(240, 240, 240, 0.35);
+border-radius: 6px;
+padding: 10px 14px;
+cursor: pointer;
+font-family: inherit;
+transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-.scribble-chaos {
-top: 68px;
-left: 4%;
+
+.event-tab.is-active {
+border-color: #e11d48;
+background: rgba(225, 29, 72, 0.16);
 }
-section {
-padding: 56px 18px;
+
+.event-card {
+border: 1px solid rgba(240, 240, 240, 0.2);
+background: rgba(15, 15, 15, 0.88);
+border-radius: 8px;
+padding: 16px;
+margin-bottom: 12px;
 }
+
+.event-date {
+font-size: 0.8rem;
+letter-spacing: 0.12em;
+color: #e11d48;
+}
+
+.event-name {
+font-size: 1.1rem;
+margin: 4px 0;
+}
+
+.event-meta {
+font-size: 0.9rem;
+opacity: 0.8;
+}
+
+/* Cart Feedback Toast (replaces alert()) */
+.cart-toast {
+position: fixed;
+bottom: 20px;
+right: 20px;
+z-index: 40;
+background: #121212;
+color: #f0f0f0;
+border: 1px solid #e11d48;
+border-radius: 6px;
+padding: 12px 16px;
+font-size: 0.85rem;
+opacity: 0;
+transform: translateY(8px);
+pointer-events: none;
+transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cart-toast.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* About & Footer */
+.about-box {
+border: 1px solid rgba(240, 240, 240, 0.18);
+background: rgba(15, 15, 15, 0.85);
+border-radius: 8px;
+padding: 20px;
+line-height: 1.65;
+}
+
+.site-footer {
+text-align: center;
+padding: 28px 18px 44px;
+font-size: 0.8rem;
+opacity: 0.7;
+border-top: 1px solid rgba(240, 240, 240, 0.12);
 }
 </style>
 </head>
 <body>
+<!-- Sticky Top Navigation -->
+<header class="site-nav">
+<a class="brand-mark" href="#top">XSCENSION</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="#countdown">COUNTDOWN</a>
+<a href="#lookbook">LOOKBOOK</a>
+<a href="#events">EVENTS</a>
+<a href="#about">ABOUT</a>
+<a href="#lookbook" class="cart-pill">CART <span id="cart-count">0</span></a>
+</nav>
+</header>
 
 <!-- Background Punk Rock Scribbles Layer (Inline SVG) -->
-<svg class="punk-bg-layer" viewBox="0 0 800 1600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<svg class="punk-bg-layer" viewBox="0 0 800 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <g stroke="#d8d8d8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12,0 L28,220 L10,480 L30,760 L8,1120 L24,1600" stroke-width="1.2" opacity="0.5"/>
-<path d="M788,0 L772,310 L792,690 L770,1040 L788,1600" stroke-width="1.2" opacity="0.5"/>
+<path d="M12,0 L28,220 L10,480 L30,760 L8,1120 L24,1600" stroke-width="1.2" opacity="0.4" />
+<path d="M788,0 L772,310 L792,690 L770,1040 L788,1600" stroke-width="1.2" opacity="0.4" />
 <g transform="translate(55, 70) rotate(-18)" stroke-width="2.2">
-<path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z"/>
-<path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z"/>
+<path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z" />
+<path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z" />
 </g>
 <g transform="translate(720, 85) rotate(12)" stroke-width="3">
-<path d="M-22,-24 L24,22 M-18,-22 L20,25"/>
-<path d="M22,-24 L-24,22 M19,-20 L-21,24"/>
-</g>
-<g transform="translate(730, 340) rotate(8)" stroke-width="2.2">
-<path d="M-26,0 C-28,-32 28,-32 26,0 C25,14 14,18 14,28 L-14,28 C-14,18 -25,14 -26,0 Z"/>
-<ellipse cx="-10" cy="0" rx="6" ry="7" fill="#d8d8d8" fill-opacity="0.25"/>
-<ellipse cx="10" cy="0" rx="6" ry="7" fill="#d8d8d8" fill-opacity="0.25"/>
-<path d="M0,10 L-4,16 L4,16 Z"/>
-<path d="M-8,28 L-8,20 M0,28 L0,20 M8,28 L8,20"/>
-</g>
-<g transform="translate(48, 430) rotate(-14)" stroke-width="2">
-<path d="M0,-28 L8,-8 L30,-10 L12,4 L20,26 L0,12 L-22,28 L-12,4 L-30,-8 L-8,-8 Z"/>
-</g>
-<g transform="translate(650, 520) rotate(15)" stroke-width="2.5">
-<path d="M10,-32 L-18,4 L2,4 L-12,36 L22,-4 L0,-4 Z"/>
-</g>
-<g transform="translate(60, 620)" stroke-width="2.8">
-<path d="M-24,-28 L24,28 M24,-28 L-24,28 M-18,-26 L20,26"/>
-</g>
-<g transform="translate(740, 580)" stroke-width="2.5">
-<path d="M0,-26 L0,26 M-24,0 L24,0 M-18,-18 L18,18 M18,-18 L-18,18"/>
-</g>
-<g transform="translate(95, 1140) rotate(14)" stroke-width="2.2">
-<path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z"/>
-<path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z"/>
-</g>
-<g transform="translate(715, 1410) rotate(22)" stroke-width="2.2">
-<path d="M0,-36 L10,-12 L34,-18 L16,2 L36,20 L10,16 L2,38 L-10,14 L-36,20 L-16,-2 L-34,-20 L-10,-12 Z"/>
-</g>
-<path d="M30,900 L90,980 M45,890 L105,970 M60,885 L120,965" stroke-width="1.5" opacity="0.6"/>
+<!-- Barbed Wire Divider Above Hero -->
+<svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g stroke="#d8d8d8" fill="none" stroke-width="1.5">
+<path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14" />
+<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24 M910,4 L922,24 M922,4 L910,24" />
 </g>
 </svg>
 
-<div class="page-wrapper">
-<!-- Sticky Navigation Bar -->
-<nav class="top-bar">
-<a href="#top" class="nav-brand">XSCENSION</a>
-<div class="nav-links">
-<a href="#lookbook">Lookbook</a>
-<a href="#manifesto">About</a>
-<button class="cart-trigger" id="openCartBtn">
-Cart <span class="cart-count" id="cartCount">0</span>
-</button>
-</div>
-</nav>
-
-<!-- Barbed Wire Divider -->
-<svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g stroke="#d0d0d0" fill="none" stroke-width="1.5">
-<path d="M0,14 Q150,10 300,14 T600,14 T900,14 T1200,14"/>
-<path d="M90,4 L102,24 M102,4 L90,24 M240,4 L252,24 M252,4 L240,24 M460,4 L472,24 M472,4 L460,24 M740,4 L752,24 M752,4 L740,24 M980,4 L992,24 M992,4 L980,24 M1110,4 L1122,24 M1122,4 L1110,24"/>
-</g>
-</svg>
-
-<!-- Hero & Countdown Section -->
-<section id="top">
-<span class="scribble-text scribble-chaos">CHAOS</span>
-
-<div class="tagline-sub">Rebellion Has No Limits</div>
-<div class="eyebrow">The First Collection</div>
+<!-- Hero -->
+<section id="top" class="hero">
+<span class="scribble-text scribble-chaos">35 / CHAOS</span>
+<div class="rebellion-line">REBELLION HAS NO LIMITS</div>
+<div class="kicker">THE FIRST COLLECTION</div>
 <h1 class="hero-title">EGO DEATH</h1>
-<div class="drop-label">Drop 01</div>
+<div class="drop-label">DROP 01</div>
+</section>
 
-<div class="countdown-heading">The Countdown Begins</div>
-
+<!-- Live Countdown Section -->
+<section id="countdown" aria-label="Drop 01 Countdown">
+<div class="countdown-heading">THE COUNTDOWN BEGINS</div>
 <div class="countdown-grid">
 <div class="countdown-box">
 <div class="countdown-value" id="days">00</div>
@@ -754,70 +503,45 @@ Cart <span class="cart-count" id="cartCount">0</span>
 <div class="countdown-unit">Seconds</div>
 </div>
 </div>
-
-<div class="launch-date">April 25, 2027 &middot; Be Ready</div>
-
+<div class="launch-date" id="launch-date-label">MAY 15, 2027 &middot; BE READY</div>
 <span class="scribble-text scribble-rebel">REBEL</span>
 </section>
 
 <!-- Barbed Wire Divider -->
-<svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g stroke="#d0d0d0" fill="none" stroke-width="1.5">
-<path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14"/>
-<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24 M880,4 L892,24 M892,4 L880,24 M1060,4 L1072,24 M1072,4 L1060,24"/>
+<path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14" />
+<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24" />
 </g>
 </svg>
 
 <!-- Lookbook / Drop 01 Preview -->
 <section id="lookbook">
-<div class="eyebrow">Drop 01 Archive</div>
-<h2 class="welcome-title">Lookbook</h2>
-
-<div class="lookbook-grid">
-<!-- Item 1: Ego Death T-Shirt -->
-<div class="product-card">
-<div class="product-img-placeholder">
-<span>01</span>
-Add Photo: tshirt.jpg
-</div>
-<!-- Once uploaded, replace the div above with:
-<img src="tshirt.jpg" alt="Ego Death T-Shirt" class="product-img" />
--->
-<div class="product-info">
-<div class="product-name">Ego Death T-Shirt</div>
-<div class="product-desc">Heavyweight washed black cotton tee with distressed EGO DEATH graphic and raw hem detailing.</div>
-<div class="product-price">$55.00</div>
-<div class="product-actions">
-<select class="size-select" id="size-tshirt1">
-<option value="S">S</option>
-<option value="M" selected>M</option>
-<option value="L">L</option>
-<option value="XL">XL</option>
-</select>
-<button class="btn-primary" onclick="addToCart('tshirt1', 'Ego Death T-Shirt', 55, 'size-tshirt1')">Add to Cart</button>
-</div>
-</div>
+<div class="section-head">
+<div class="kicker">DROP 01 ARCHIVE</div>
+<h2 class="section-title">LOOKBOOK</h2>
 </div>
 
+<div class="product-grid">
 <!-- Item 2: Ego Death Studded Belt -->
 <div class="product-card">
 <div class="product-img-placeholder">
 <span>02</span>
 Add Photo: belt1.jpg
 </div>
-<!-- <img src="belt1.jpg" alt="Ego Death Studded Belt" class="product-img" /> -->
+<!-- <img src="belt1.jpg" alt="Ego Death Studded Belt" class="product-img" onerror="this.style.display='none'" /> -->
 <div class="product-info">
 <div class="product-name">Ego Death Studded Belt</div>
-<div class="product-desc">Full-grain black distressed leather with oversized silver studs and double-prong roller buckle.</div>
+<div class="product-desc">Full-grain black distressed leather with oversized silver studs and double-prong roller buckle</div>
 <div class="product-price">$145.00</div>
 <div class="product-actions">
-<select class="size-select" id="size-belt1">
+<select class="size-select" id="size-belt1" aria-label="Ego Death Studded Belt size">
 <option value="S">S</option>
 <option value="M" selected>M</option>
 <option value="L">L</option>
 <option value="XL">XL</option>
 </select>
-<button class="btn-primary" onclick="addToCart('belt1', 'Ego Death Studded Belt', 145, 'size-belt1')">Add to Cart</button>
+<button class="btn-primary" type="button" onclick="addToCart('belt1', 'Ego Death Studded Belt', 145, 'size-belt1')">Add to Cart</button>
 </div>
 </div>
 </div>
@@ -828,7 +552,183 @@ Add Photo: belt1.jpg
 <span>03</span>
 Add Photo: belt2.jpg
 </div>
-<!-- <img src="belt2.jpg" alt="Blood Drip Logo Belt" class="product-img" /> -->
+<!-- <img src="belt2.jpg" alt="Blood Drip Logo Belt" class="product-img" onerror="this.style.display='none'" /> -->
 <div class="product-info">
 <div class="product-name">Blood Drip Logo Belt</div>
-<div class="product-desc">Heavyweight cowhide leather featuring
+<div class="product-desc">Heavyweight cowhide leather featuring custom hardware</div>
+<div class="product-price">$165.00</div>
+<div class="product-actions">
+<select class="size-select" id="size-belt2" aria-label="Blood Drip Logo Belt size">
+<option value="S">S</option>
+<option value="M" selected>M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<button class="btn-primary" type="button" onclick="addToCart('belt2', 'Blood Drip Logo Belt', 165, 'size-belt2')">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Live Events / Local Pop-Ups Section -->
+<section id="events" class="events-section">
+<div class="events-kicker">DROP 01 TOUR &amp; POP-UPS</div>
+<h2 class="events-title">LIVE EVENTS</h2>
+
+<div class="events-tabs" role="tablist" aria-label="Live Events Tabs">
+<button class="event-tab is-active" type="button" role="tab" aria-selected="true" data-event-tab="upcoming">
+Upcoming Pop-Ups
+</button>
+<button class="event-tab" type="button" role="tab" aria-selected="false" data-event-tab="past">
+Past Stops
+</button>
+<button class="event-tab" type="button" role="tab" aria-selected="false" data-event-tab="vendor">
+Vendor Info
+</button>
+</div>
+
+<div class="event-panel is-active" data-event-panel="upcoming">
+<div class="event-card">
+<div class="event-date">MAY 15, 2027</div>
+<div class="event-name">EGO DEATH Drop 01 Launch Pop-Up</div>
+<div class="event-meta">Local Pop-Up &middot; Belt Sizing &amp; Early Access</div>
+</div>
+</div>
+
+<div class="event-panel" data-event-panel="past" hidden>
+<div class="event-card">
+<div class="event-date">ARCHIVE</div>
+<div class="event-name">Previous Market &amp; Pop-Up Appearances</div>
+<div class="event-meta">Add past dates and cities here</div>
+</div>
+</div>
+
+<div class="event-panel" data-event-panel="vendor" hidden>
+<div class="event-card">
+<div class="event-date">BOOKINGS &amp; TABLES</div>
+<div class="event-name">Custom Belt Fittings &amp; Pop-Up Inquiries</div>
+<div class="event-meta">DM or email for booth invites, collabs, and local market spots</div>
+</div>
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+<div class="about-box">
+<strong>XSCENSION</strong> blends 1990s punk and early-2000s alt-rock hardware with small-batch leather goods and local pop-up drops.
+</div>
+</section>
+
+<footer class="site-footer">
+XSCENSION &middot; EGO DEATH &middot; DROP 01
+</footer>
+
+<!-- Non-blocking toast notification for cart additions -->
+<div id="cart-toast" class="cart-toast" role="status" aria-live="polite"></div>
+
+<script>
+// In-memory cart state for lookbook items
+const cart = [];
+let toastTimer = null;
+
+function showToast(message) {
+const toastEl = document.getElementById("cart-toast");
+if (!toastEl) return;
+toastEl.textContent = message;
+toastEl.classList.add("is-visible");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => {
+toastEl.classList.remove("is-visible");
+}, 2200);
+}
+
+function addToCart(id, name, price, sizeSelectId) {
+try {
+const sizeEl = document.getElementById(sizeSelectId);
+const size = sizeEl ? sizeEl.value : "M";
+cart.push({ id, name, price, size });
+
+const countEl = document.getElementById("cart-count");
+if (countEl) {
+countEl.textContent = String(cart.length);
+}
+showToast(`Added ${name} (${size}) to cart`);
+} catch (err) {
+console.error("Failed to add item to cart:", err);
+}
+}
+
+(() => {
+// Single target date constant for May 15, 2027 (EDT)
+const TARGET_DATE = "2027-05-15T00:00:00-04:00";
+
+const labelEl = document.getElementById("launch-date-label");
+const daysEl = document.getElementById("days");
+const hoursEl = document.getElementById("hours");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
+
+const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+
+try {
+const parsedDate = new Date(TARGET_DATE);
+const targetMs = parsedDate.getTime();
+
+if (!Number.isNaN(targetMs) && labelEl) {
+const formatted = parsedDate
+.toLocaleDateString("en-US", {
+month: "long",
+day: "numeric",
+year: "numeric",
+timeZone: "America/New_York",
+})
+.toUpperCase();
+labelEl.innerHTML = `${formatted} &middot; BE READY`;
+}
+
+const tick = () => {
+if (Number.isNaN(targetMs)) return;
+const diff = Math.max(0, targetMs - Date.now());
+
+if (daysEl) daysEl.textContent = pad(Math.floor(diff / 86400000));
+if (hoursEl) hoursEl.textContent = pad(Math.floor((diff / 3600000) % 24));
+if (minutesEl) minutesEl.textContent = pad(Math.floor((diff / 60000) % 60));
+if (secondsEl) secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
+};
+
+tick();
+setInterval(tick, 1000);
+} catch (err) {
+console.error("Countdown initialization failed:", err);
+}
+
+// Live Events tabbed navigation
+try {
+const tabs = document.querySelectorAll("[data-event-tab]");
+const panels = document.querySelectorAll("[data-event-panel]");
+
+tabs.forEach((tab) => {
+tab.addEventListener("click", () => {
+const target = tab.getAttribute("data-event-tab");
+
+tabs.forEach((t) => {
+const active = t === tab;
+t.classList.toggle("is-active", active);
+t.setAttribute("aria-selected", String(active));
+});
+
+panels.forEach((panel) => {
+const active = panel.getAttribute("data-event-panel") === target;
+panel.classList.toggle("is-active", active);
+panel.hidden = !active;
+});
+});
+});
+} catch (err) {
+console.error("Event tabs initialization failed:", err);
+}
+})();
+</script>
+</body>
+</html>
