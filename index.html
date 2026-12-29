@@ -1,3 +1,10 @@
+(no subject)
+Inbox
+
+Jamesha Newton <jameshanewton7@gmail.com>
+11:27 PM (4 minutes ago)
+to me
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,13 +20,16 @@ margin: 0;
 padding: 0;
 }
 
+html {
+scroll-behavior: smooth;
+}
+
 body {
 background-color: #080808;
 color: #f0f0f0;
 font-family: 'Playfair Display', Georgia, serif;
 min-height: 100vh;
 overflow-x: hidden;
-/* Diagonal dark stripe base */
 background-image: repeating-linear-gradient(
 -45deg,
 rgba(255, 255, 255, 0.03) 0px,
@@ -30,7 +40,7 @@ transparent 10px
 position: relative;
 }
 
-/* Fixed/absolute layer for punk rock SVG scribbles */
+/* Fixed punk rock SVG scribbles layer */
 .punk-bg-layer {
 position: fixed;
 inset: 0;
@@ -38,7 +48,7 @@ width: 100%;
 height: 100%;
 pointer-events: none;
 z-index: 0;
-opacity: 0.45;
+opacity: 0.42;
 }
 
 .page-wrapper {
@@ -50,17 +60,73 @@ align-items: center;
 text-align: center;
 }
 
-/* Top Tagline */
+/* Sticky Top Navigation */
 .top-bar {
+position: sticky;
+top: 0;
+z-index: 100;
 width: 100%;
-padding: 20px 16px;
+padding: 16px 24px;
+background: rgba(8, 8, 8, 0.92);
+backdrop-filter: blur(8px);
 border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+}
+
+.nav-brand {
 font-family: 'Cinzel', serif;
 font-size: 0.85rem;
 letter-spacing: 0.28em;
-color: #d8d8d8;
+color: #f0f0f0;
 text-transform: uppercase;
-position: relative;
+text-decoration: none;
+font-weight: 700;
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+gap: 24px;
+}
+
+.nav-links a,
+.cart-trigger {
+font-family: 'Cinzel', serif;
+font-size: 0.78rem;
+letter-spacing: 0.22em;
+color: #d8d8d8;
+text-decoration: none;
+text-transform: uppercase;
+background: none;
+border: none;
+cursor: pointer;
+transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.cart-trigger:hover {
+color: #b82025;
+}
+
+.cart-trigger {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+border: 1px solid rgba(255, 255, 255, 0.25);
+padding: 6px 14px;
+}
+
+.cart-count {
+background: #b82025;
+color: #fff;
+font-size: 0.7rem;
+font-weight: 700;
+padding: 2px 6px;
+border-radius: 2px;
+font-family: Arial, sans-serif;
 }
 
 /* Horizontal barbed wire divider */
@@ -69,25 +135,27 @@ width: 100%;
 height: 28px;
 overflow: hidden;
 opacity: 0.6;
-margin: -10px 0;
+margin: -8px 0;
 pointer-events: none;
 }
 
 /* Section Containers */
 section {
 width: 100%;
-max-width: 780px;
+max-width: 960px;
 padding: 72px 24px;
 position: relative;
 }
 
-.section-divider {
-width: 100%;
-height: 1px;
-background: rgba(255, 255, 255, 0.14);
+.tagline-sub {
+font-family: 'Cinzel', serif;
+font-size: 0.78rem;
+letter-spacing: 0.32em;
+color: #c7c7c7;
+text-transform: uppercase;
+margin-bottom: 24px;
 }
 
-/* Typography */
 .eyebrow {
 font-family: 'Cinzel', serif;
 font-size: 0.9rem;
@@ -191,11 +259,133 @@ color: #d8d8d8;
 text-transform: uppercase;
 }
 
+/* Lookbook Grid */
+.lookbook-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 24px;
+margin-top: 36px;
+text-align: left;
+}
+
+.product-card {
+background: rgba(14, 14, 14, 0.85);
+border: 1px solid rgba(255, 255, 255, 0.18);
+display: flex;
+flex-direction: column;
+transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover {
+border-color: #b82025;
+transform: translateY(-2px);
+}
+
+.product-img-placeholder {
+width: 100%;
+aspect-ratio: 4 / 5;
+background: linear-gradient(145deg, #161616, #0a0a0a);
+border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+text-align: center;
+color: rgba(255, 255, 255, 0.35);
+font-family: 'Cinzel', serif;
+font-size: 0.78rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+}
+
+.product-img-placeholder span {
+font-family: 'Permanent Marker', cursive;
+font-size: 1.4rem;
+color: rgba(184, 32, 37, 0.7);
+margin-bottom: 8px;
+}
+
+.product-img {
+width: 100%;
+aspect-ratio: 4 / 5;
+object-fit: cover;
+border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+display: block;
+}
+
+.product-info {
+padding: 20px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+flex: 1;
+}
+
+.product-name {
+font-family: 'Cinzel', serif;
+font-size: 0.95rem;
+letter-spacing: 0.16em;
+color: #f2f2f2;
+text-transform: uppercase;
+}
+
+.product-desc {
+font-family: Georgia, serif;
+font-size: 0.85rem;
+color: #a8a8a8;
+line-height: 1.5;
+}
+
+.product-price {
+font-family: 'Cinzel', serif;
+font-size: 1rem;
+color: #b82025;
+font-weight: 700;
+letter-spacing: 0.1em;
+}
+
+.product-actions {
+display: flex;
+gap: 8px;
+margin-top: auto;
+padding-top: 8px;
+}
+
+.size-select {
+background: #0d0d0d;
+color: #f0f0f0;
+border: 1px solid rgba(255, 255, 255, 0.25);
+padding: 10px 8px;
+font-family: 'Cinzel', serif;
+font-size: 0.75rem;
+letter-spacing: 0.1em;
+cursor: pointer;
+}
+
+.btn-primary {
+flex: 1;
+background: #b82025;
+color: #fff;
+border: 1px solid #b82025;
+padding: 10px 14px;
+font-family: 'Cinzel', serif;
+font-size: 0.75rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+cursor: pointer;
+transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+background: #8f1419;
+}
+
 /* Individual Graffiti Scribble Elements */
 .scribble-text {
 position: absolute;
 font-family: 'Permanent Marker', cursive;
-color: rgba(215, 215, 215, 0.32);
+color: rgba(215, 215, 215, 0.3);
 pointer-events: none;
 user-select: none;
 letter-spacing: 0.08em;
@@ -203,32 +393,265 @@ z-index: -1;
 }
 
 .scribble-chaos {
-top: 155px;
-left: 6%;
-font-size: clamp(1.3rem, 4vw, 2rem);
+top: 108px;
+left: 2%;
+font-size: clamp(1.2rem, 3vw, 1.8rem);
 transform: rotate(-16deg);
 }
 
 .scribble-rebel {
-bottom: 65px;
-right: 8%;
-font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+bottom: 42px;
+right: 4%;
+font-size: clamp(1.1rem, 3vw, 1.65rem);
 transform: rotate(-12deg);
 }
 
 .scribble-13 {
-top: 38px;
-right: 6%;
-font-size: clamp(1.4rem, 4vw, 2rem);
+top: 34px;
+right: 5%;
+font-size: clamp(1.3rem, 3.5vw, 1.9rem);
 transform: rotate(10deg);
 }
 
-@media (max-width: 480px) {
+/* Slide-out Cart Drawer */
+.cart-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.72);
+z-index: 200;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.25s ease;
+}
+
+.cart-overlay.open {
+opacity: 1;
+pointer-events: auto;
+}
+
+.cart-drawer {
+position: fixed;
+top: 0;
+right: 0;
+width: 100%;
+max-width: 400px;
+height: 100%;
+background: #0d0d0d;
+border-left: 1px solid rgba(255, 255, 255, 0.18);
+z-index: 210;
+transform: translateX(100%);
+transition: transform 0.3s ease;
+display: flex;
+flex-direction: column;
+}
+
+.cart-drawer.open {
+transform: translateX(0);
+}
+
+.cart-header {
+padding: 20px 24px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.cart-header h3 {
+font-family: 'Cinzel', serif;
+font-size: 1rem;
+letter-spacing: 0.24em;
+text-transform: uppercase;
+color: #f4f4f4;
+}
+
+.close-btn {
+background: none;
+border: none;
+color: #d0d0d0;
+font-size: 1.5rem;
+cursor: pointer;
+}
+
+.cart-items {
+flex: 1;
+overflow-y: auto;
+padding: 20px 24px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.cart-empty {
+text-align: center;
+color: #888;
+font-family: 'Cinzel', serif;
+font-size: 0.8rem;
+letter-spacing: 0.2em;
+margin-top: 40px;
+text-transform: uppercase;
+}
+
+.cart-item {
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+padding-bottom: 14px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+text-align: left;
+}
+
+.cart-item-title {
+font-family: 'Cinzel', serif;
+font-size: 0.82rem;
+letter-spacing: 0.12em;
+color: #f0f0f0;
+}
+
+.cart-item-meta {
+font-size: 0.78rem;
+color: #9e9e9e;
+margin-top: 4px;
+}
+
+.qty-controls {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.qty-btn {
+background: #1a1a1a;
+color: #fff;
+border: 1px solid rgba(255, 255, 255, 0.2);
+width: 24px;
+height: 24px;
+cursor: pointer;
+}
+
+.cart-footer {
+padding: 20px 24px;
+border-top: 1px solid rgba(255, 255, 255, 0.14);
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.subtotal-row {
+display: flex;
+justify-content: space-between;
+font-family: 'Cinzel', serif;
+font-size: 0.9rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+}
+
+/* Checkout Modal */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.82);
+z-index: 300;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+
+.modal-overlay.open {
+display: flex;
+}
+
+.modal-box {
+background: #0d0d0d;
+border: 1px solid rgba(255, 255, 255, 0.25);
+width: 100%;
+max-width: 500px;
+max-height: 90vh;
+overflow-y: auto;
+padding: 28px 24px;
+text-align: left;
+}
+
+.modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+padding-bottom: 12px;
+}
+
+.modal-header h3 {
+font-family: 'Cinzel', serif;
+font-size: 1rem;
+letter-spacing: 0.24em;
+color: #b82025;
+text-transform: uppercase;
+}
+
+.form-group {
+margin-bottom: 14px;
+}
+
+.form-group label {
+display: block;
+font-family: 'Cinzel', serif;
+font-size: 0.7rem;
+letter-spacing: 0.18em;
+color: #cfcfcf;
+margin-bottom: 6px;
+text-transform: uppercase;
+}
+
+.form-group input {
+width: 100%;
+padding: 10px 12px;
+background: #141414;
+border: 1px solid rgba(255, 255, 255, 0.2);
+color: #f0f0f0;
+font-family: Georgia, serif;
+font-size: 0.9rem;
+}
+
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+.order-confirm {
+text-align: center;
+padding: 20px 0;
+}
+
+.order-confirm h4 {
+font-family: 'Cinzel', serif;
+color: #b82025;
+letter-spacing: 0.2em;
+font-size: 1.1rem;
+margin-bottom: 12px;
+text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+.nav-links {
+gap: 12px;
+}
+.nav-links a {
+font-size: 0.68rem;
+letter-spacing: 0.14em;
+}
 .countdown-grid {
 gap: 8px;
 }
 .countdown-box {
 padding: 16px 4px;
+}
+.scribble-chaos {
+top: 68px;
+left: 4%;
 }
 section {
 padding: 56px 18px;
@@ -241,24 +664,16 @@ padding: 56px 18px;
 <!-- Background Punk Rock Scribbles Layer (Inline SVG) -->
 <svg class="punk-bg-layer" viewBox="0 0 800 1600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <g stroke="#d8d8d8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<!-- Distressed edge scratch lines -->
 <path d="M12,0 L28,220 L10,480 L30,760 L8,1120 L24,1600" stroke-width="1.2" opacity="0.5"/>
 <path d="M788,0 L772,310 L792,690 L770,1040 L788,1600" stroke-width="1.2" opacity="0.5"/>
-<path d="M40,110 L180,260 M160,130 L320,90 M620,140 L760,290" stroke-width="1" opacity="0.35"/>
-
-<!-- Top Left Crossed Bones -->
 <g transform="translate(55, 70) rotate(-18)" stroke-width="2.2">
 <path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z"/>
 <path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z"/>
 </g>
-
-<!-- Top Right Messy X -->
 <g transform="translate(720, 85) rotate(12)" stroke-width="3">
 <path d="M-22,-24 L24,22 M-18,-22 L20,25"/>
 <path d="M22,-24 L-24,22 M19,-20 L-21,24"/>
 </g>
-
-<!-- Skull (Upper Right) -->
 <g transform="translate(730, 340) rotate(8)" stroke-width="2.2">
 <path d="M-26,0 C-28,-32 28,-32 26,0 C25,14 14,18 14,28 L-14,28 C-14,18 -25,14 -26,0 Z"/>
 <ellipse cx="-10" cy="0" rx="6" ry="7" fill="#d8d8d8" fill-opacity="0.25"/>
@@ -266,70 +681,55 @@ padding: 56px 18px;
 <path d="M0,10 L-4,16 L4,16 Z"/>
 <path d="M-8,28 L-8,20 M0,28 L0,20 M8,28 L8,20"/>
 </g>
-
-<!-- Jagged Zine Star (Mid Left) -->
 <g transform="translate(48, 430) rotate(-14)" stroke-width="2">
 <path d="M0,-28 L8,-8 L30,-10 L12,4 L20,26 L0,12 L-22,28 L-12,4 L-30,-8 L-8,-8 Z"/>
 </g>
-
-<!-- Lightning Bolt (Mid Right) -->
 <g transform="translate(650, 520) rotate(15)" stroke-width="2.5">
 <path d="M10,-32 L-18,4 L2,4 L-12,36 L22,-4 L0,-4 Z"/>
 </g>
-
-<!-- Asterisk / Punk Cross (Mid Left & Right) -->
 <g transform="translate(60, 620)" stroke-width="2.8">
 <path d="M-24,-28 L24,28 M24,-28 L-24,28 M-18,-26 L20,26"/>
 </g>
 <g transform="translate(740, 580)" stroke-width="2.5">
 <path d="M0,-26 L0,26 M-24,0 L24,0 M-18,-18 L18,18 M18,-18 L-18,18"/>
 </g>
-
-<!-- Lower Left Crossed Bones -->
 <g transform="translate(95, 1140) rotate(14)" stroke-width="2.2">
 <path d="M-28,-22 C-34,-28 -26,-36 -20,-30 L28,22 C34,28 26,36 20,30 Z"/>
 <path d="M28,-22 C34,-28 26,-36 20,-30 L-28,22 C-34,28 -26,36 -20,30 Z"/>
 </g>
-
-<!-- Lower Left Punk X -->
-<g transform="translate(210, 1170) rotate(-18)" stroke-width="2.8">
-<path d="M-18,-22 L20,20 M20,-22 L-18,20"/>
-</g>
-
-<!-- Bottom Right Burst Star -->
 <g transform="translate(715, 1410) rotate(22)" stroke-width="2.2">
 <path d="M0,-36 L10,-12 L34,-18 L16,2 L36,20 L10,16 L2,38 L-10,14 L-36,20 L-16,-2 L-34,-20 L-10,-12 Z"/>
 </g>
-
-<!-- Random Chaotic Marker Scratches -->
-<path d="M30,900 L90,980 M45,890 L105,970 M60,885 L120,965 M25,920 L85,995" stroke-width="1.5" opacity="0.6"/>
-<path d="M680,1110 L750,1080 M690,1125 L765,1095" stroke-width="1.6" opacity="0.6"/>
-<path d="M55,1480 L72,1520 M40,1500 L88,1500 M48,1485 L80,1515 M80,1485 L48,1515" stroke-width="2" opacity="0.65"/>
+<path d="M30,900 L90,980 M45,890 L105,970 M60,885 L120,965" stroke-width="1.5" opacity="0.6"/>
 </g>
 </svg>
 
 <div class="page-wrapper">
-<!-- Top Tagline -->
-<div class="top-bar">Rebellion Has No Limits</div>
+<!-- Sticky Navigation Bar -->
+<nav class="top-bar">
+<a href="#top" class="nav-brand">XSCENSION</a>
+<div class="nav-links">
+<a href="#lookbook">Lookbook</a>
+<a href="#manifesto">About</a>
+<button class="cart-trigger" id="openCartBtn">
+Cart <span class="cart-count" id="cartCount">0</span>
+</button>
+</div>
+</nav>
 
 <!-- Barbed Wire Divider -->
 <svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <g stroke="#d0d0d0" fill="none" stroke-width="1.5">
 <path d="M0,14 Q150,10 300,14 T600,14 T900,14 T1200,14"/>
-<!-- Barbs -->
-<path d="M90,4 L102,24 M102,4 L90,24 M96,14 L96,26"/>
-<path d="M240,4 L252,24 M252,4 L240,24"/>
-<path d="M460,4 L472,24 M472,4 L460,24"/>
-<path d="M740,4 L752,24 M752,4 L740,24"/>
-<path d="M980,4 L992,24 M992,4 L980,24"/>
-<path d="M1110,4 L1122,24 M1122,4 L1110,24"/>
+<path d="M90,4 L102,24 M102,4 L90,24 M240,4 L252,24 M252,4 L240,24 M460,4 L472,24 M472,4 L460,24 M740,4 L752,24 M752,4 L740,24 M980,4 L992,24 M992,4 L980,24 M1110,4 L1122,24 M1122,4 L1110,24"/>
 </g>
 </svg>
 
 <!-- Hero & Countdown Section -->
-<section>
+<section id="top">
 <span class="scribble-text scribble-chaos">CHAOS</span>
 
+<div class="tagline-sub">Rebellion Has No Limits</div>
 <div class="eyebrow">The First Collection</div>
 <h1 class="hero-title">EGO DEATH</h1>
 <div class="drop-label">Drop 01</div>
@@ -364,56 +764,71 @@ padding: 56px 18px;
 <svg class="barbed-wire-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
 <g stroke="#d0d0d0" fill="none" stroke-width="1.5">
 <path d="M0,14 Q150,18 300,14 T600,14 T900,14 T1200,14"/>
-<path d="M130,4 L142,24 M142,4 L130,24"/>
-<path d="M360,4 L372,24 M372,4 L360,24"/>
-<path d="M620,4 L632,24 M632,4 L620,24"/>
-<path d="M880,4 L892,24 M892,4 L880,24"/>
-<path d="M1060,4 L1072,24 M1072,4 L1060,24"/>
+<path d="M130,4 L142,24 M142,4 L130,24 M360,4 L372,24 M372,4 L360,24 M620,4 L632,24 M632,4 L620,24 M880,4 L892,24 M892,4 L880,24 M1060,4 L1072,24 M1072,4 L1060,24"/>
 </g>
 </svg>
 
-<!-- Welcome Section -->
-<section>
-<span class="scribble-text scribble-13">13</span>
+<!-- Lookbook / Drop 01 Preview -->
+<section id="lookbook">
+<div class="eyebrow">Drop 01 Archive</div>
+<h2 class="welcome-title">Lookbook</h2>
 
-<h2 class="welcome-title">Welcome to<br>XSCENSION</h2>
-<div class="manifesto">
-<p>Built from rebellion.</p>
-<p>Created without limits.</p>
-<p>Never ordinary.</p>
+<div class="lookbook-grid">
+<!-- Item 1: Ego Death T-Shirt -->
+<div class="product-card">
+<div class="product-img-placeholder">
+<span>01</span>
+Add Photo: tshirt.jpg
 </div>
-</section>
+<!-- Once uploaded, replace the div above with:
+<img src="tshirt.jpg" alt="Ego Death T-Shirt" class="product-img" />
+-->
+<div class="product-info">
+<div class="product-name">Ego Death T-Shirt</div>
+<div class="product-desc">Heavyweight washed black cotton tee with distressed EGO DEATH graphic and raw hem detailing.</div>
+<div class="product-price">$55.00</div>
+<div class="product-actions">
+<select class="size-select" id="size-tshirt1">
+<option value="S">S</option>
+<option value="M" selected>M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<button class="btn-primary" onclick="addToCart('tshirt1', 'Ego Death T-Shirt', 55, 'size-tshirt1')">Add to Cart</button>
+</div>
+</div>
 </div>
 
-<!-- Live Countdown Script -->
-<script>
-const targetDate = new Date("April 25, 2027 00:00:00").getTime();
+<!-- Item 2: Ego Death Studded Belt -->
+<div class="product-card">
+<div class="product-img-placeholder">
+<span>02</span>
+Add Photo: belt1.jpg
+</div>
+<!-- <img src="belt1.jpg" alt="Ego Death Studded Belt" class="product-img" /> -->
+<div class="product-info">
+<div class="product-name">Ego Death Studded Belt</div>
+<div class="product-desc">Full-grain black distressed leather with oversized silver studs and double-prong roller buckle.</div>
+<div class="product-price">$145.00</div>
+<div class="product-actions">
+<select class="size-select" id="size-belt1">
+<option value="S">S</option>
+<option value="M" selected>M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+</select>
+<button class="btn-primary" onclick="addToCart('belt1', 'Ego Death Studded Belt', 145, 'size-belt1')">Add to Cart</button>
+</div>
+</div>
+</div>
 
-function updateCountdown() {
-const now = new Date().getTime();
-const distance = targetDate - now;
-
-if (distance <= 0) {
-document.getElementById("days").textContent = "00";
-document.getElementById("hours").textContent = "00";
-document.getElementById("minutes").textContent = "00";
-document.getElementById("seconds").textContent = "00";
-return;
-}
-
-const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-document.getElementById("days").textContent = String(days).padStart(2, "0");
-document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-</script>
-</body>
-</html>
+<!-- Item 3: Blood Drip Logo Belt -->
+<div class="product-card">
+<div class="product-img-placeholder">
+<span>03</span>
+Add Photo: belt2.jpg
+</div>
+<!-- <img src="belt2.jpg" alt="Blood Drip Logo Belt" class="product-img" /> -->
+<div class="product-info">
+<div class="product-name">Blood Drip Logo Belt</div>
+<div class="product-desc">Heavyweight cowhide leather featuring
